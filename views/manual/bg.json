@@ -1,0 +1,320 @@
+{
+  "language": "bg",
+  "title": "Ръководство",
+  "settings": "Настройки",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Настройки",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Настройки",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Активиране на почистването",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Включено позволява ръчно и планирано изтриване; Изключено спира и двете, запазвайки конфигурацията. Тези статистически таблици са общи за магазините. Архивирайте преди включване на почистването.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Дни на съхранение на записи за връзки",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Пазете основните записи за връзки толкова дни. Свързаните редове за страници и източници се изтриват първи; анонимните гости се премахват само когато не остава връзка с конекция, количка или клиент.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Дни на съхранение за connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Изтривайте стари записи за източници според собствената им дата, независимо от съхранението на основните връзки. Седем дни запазват една седмица сурови данни за източниците. По-краткото съхранение трайно намалява историята им.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Размер на партида",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Максимален брой основни записи за връзки на партида. Започнете с 1000–5000; по-малките партиди намаляват времето на заключване, но изискват повече изпълнения.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Максимален брой партиди на изпълнение",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Максимален брой партиди в едно изпълнение. Размерът на партидата, умножен по тази стойност, дава приблизителния максимум обработени основни връзки; свързаните редове може да са повече.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Максимално време за изпълнение (секунди)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Времевият бюджет се проверява между SQL операциите, без прекъсване на изпълнявана заявка. Една заявка може да надвиши лимита. Намалете го, ако почистването забавя магазина.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Изтриване на осиротели статистически редове",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Включено премахва редове за страници и източници, чиято основна връзка вече не съществува. Изключено ги оставя непокътнати. Това не изтрива клиентски поръчки.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Изчистване на ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Включено изпразва кеша на блоковете за фасетно търсене чрез TRUNCATE. Не премахва продукти, категории или ценовия индекс; модулът за търсене трябва да възстанови кеша си. Включвайте само при известен проблем с кеша.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Агрегиране на статистики за източници на трафик преди изтриване",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Включено запазва дневни сборове за посещения, прегледи на страници и свързани поръчки при почистване на стари връзки. Изключено изтрива по правилата без нови сборове. Запазените отчети остават до изтичане на срока.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Дни за съхранение на агрегирани статистики",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Въведете 30 до 36500 дни за запазване на дневните обобщения. По подразбиране 730. Сроковете за първични връзки и източници в PrestaShop не се променят.",
+            "text_language": "bg",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Операции",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Стартиране на почистване сега",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Изпълнете действително изтриване със запазените настройки за срокове, партиди и време. Необратимо е без архив, не е преглед. Потвърдете, че почистването е включено и срокът е правилен.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Обновяване на cron токена",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Обезсилете предишния частен cron URL. Заменете го в планировчика; никога не споделяйте новия URL публично.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Запази",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Запазване прилага текущия формуляр към избрания магазин; само промяната на превключвател или избор не запазва. В GA4 запазването обхваща заедно Измерване, Поръчки и Разширени; отделните формуляри на банера се запазват независимо.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Проверка за актуализации",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Проверете метаданните на последната стабилна версия в GitHub. Не се изтегля или инсталира код. Инсталираната версия, последната версия и часът на проверката в UTC са различни стойности; недостъпно не означава актуално. Инсталирайте само инсталационния ZIP на версията с неговия SHA256.",
+            "text_language": "bg",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Филтри за статистиката",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Начална дата (трафик)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включете статистиката от тази дата. Филтрирането не променя срока на съхранение и не изтрива редове.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Крайна дата (трафик)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включете статистиката до тази дата включително. Използвайте дата не по-ранна от Начална дата.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Тип (трафик)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Всички типове показва всички записани типове източници. Избран записан тип ограничава статистиката до него.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Домейн (трафик)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Всички домейни показва всички записани домейни на източници. Избран домейн филтрира отчета до него; не блокира посещения.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Редове на страница (трафик)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Изберете 10, 20, 50, 100 или 200 реда от отчета на страница. Това променя странирането, не размера на партидата за почистване.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Начална дата (поръчки)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включете статистиката от тази дата. Филтрирането не променя срока на съхранение и не изтрива редове.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Крайна дата (поръчки)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включете статистиката до тази дата включително. Използвайте дата не по-ранна от Начална дата.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Тип (поръчки)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Всички типове показва всички записани типове източници. Избран записан тип ограничава статистиката до него.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Домейн (поръчки)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Всички домейни показва всички записани домейни на източници. Избран домейн филтрира отчета до него; не блокира посещения.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Редове на страница (поръчки)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Изберете 10, 20, 50, 100 или 200 реда от отчета на страница. Това променя странирането, не размера на партидата за почистване.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Начална дата (журнали)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включете статистиката от тази дата. Филтрирането не променя срока на съхранение и не изтрива редове.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Крайна дата (журнали)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включете статистиката до тази дата включително. Използвайте дата не по-ранна от Начална дата.",
+            "text_language": "bg",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Редове на страница (журнали)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Изберете 10, 20, 50, 100 или 200 реда от отчета на страница. Това променя странирането, не размера на партидата за почистване.",
+            "text_language": "bg",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Намерете същия раздел и име на настройката като във формуляра за конфигуриране. Всеки запис обяснява действието, какво да въведете и наличните възможности. Променете настройките за един магазин, след което използвайте бутона Запазване в съответния раздел.",
+      "default": "Стойност по подразбиране",
+      "expected": "Какво да въведете / изберете",
+      "choices": "Налични опции",
+      "on": "Включено",
+      "off": "Изключено",
+      "empty": "Празно",
+      "action": "Действие; без запазена стойност",
+      "dynamic": "Зависи от магазина / избрания език"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

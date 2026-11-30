@@ -31,7 +31,7 @@ class Jooim_dbcleaner extends Module
     {
         $this->name = 'jooim_dbcleaner';
         $this->tab = 'administration';
-        $this->version = '1.00.04';
+        $this->version = '1.00.05';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -129,7 +129,7 @@ class Jooim_dbcleaner extends Module
             }
             if (!Configuration::updateValue(self::CONFIG_CLEAN_ORPHANS, 1)
                 || !Configuration::updateValue(self::CONFIG_CLEAR_LAYERED, 0)
-                || !Configuration::updateValue(self::CONFIG_AGGREGATE, 0)) {
+                || (Configuration::get(self::CONFIG_AGGREGATE) === false && !Configuration::updateValue(self::CONFIG_AGGREGATE, 0))) {
                 return false;
             }
             return Configuration::updateValue('JOOIM_DBCLEANER_SCHEMA_VERSION', $this->version);
@@ -163,6 +163,70 @@ class Jooim_dbcleaner extends Module
             KEY `status` (`status`)
         ) ENGINE='._MYSQL_ENGINE_.' DEFAULT CHARSET=utf8mb4';
 
+        $aggregate = (int) Configuration::get(self::CONFIG_AGGREGATE) === 1;
+        if ($aggregate) {
+            $sql[] = 'CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_traffic_daily` (
+                `id_jooim_dbcleaner_traffic_daily` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `id_shop` INT UNSIGNED NOT NULL DEFAULT 0,
+                `date_day` DATE NOT NULL,
+                `source_type` VARCHAR(32) NOT NULL,
+                `source_domain` VARCHAR(190) NOT NULL DEFAULT "",
+                `utm_source` VARCHAR(190) NOT NULL DEFAULT "",
+                `utm_medium` VARCHAR(190) NOT NULL DEFAULT "",
+                `utm_campaign` VARCHAR(190) NOT NULL DEFAULT "",
+                `visits` INT UNSIGNED NOT NULL DEFAULT 0,
+                `pageviews` INT UNSIGNED NOT NULL DEFAULT 0,
+                `orders` INT UNSIGNED NOT NULL DEFAULT 0,
+                PRIMARY KEY (`id_jooim_dbcleaner_traffic_daily`),
+                UNIQUE KEY `uniq_daily_source` (`id_shop`, `date_day`, `source_type`, `source_domain`(120), `utm_source`(80), `utm_medium`(80), `utm_campaign`(120)),
+                KEY `date_day` (`date_day`),
+                KEY `source_type` (`source_type`),
+                KEY `id_shop_date` (`id_shop`, `date_day`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+            $sql[] = 'CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_order_source_daily` (
+                `id_jooim_dbcleaner_order_source_daily` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `id_shop` INT UNSIGNED NOT NULL DEFAULT 0,
+                `date_day` DATE NOT NULL,
+                `country_iso` VARCHAR(8) NOT NULL DEFAULT "",
+                `country_name` VARCHAR(128) NOT NULL DEFAULT "",
+                `source_type` VARCHAR(32) NOT NULL,
+                `source_domain` VARCHAR(190) NOT NULL DEFAULT "",
+                `orders` INT UNSIGNED NOT NULL DEFAULT 0,
+                PRIMARY KEY (`id_jooim_dbcleaner_order_source_daily`),
+                UNIQUE KEY `uniq_order_daily_source` (`id_shop`, `date_day`, `country_iso`, `source_type`, `source_domain`),
+                KEY `date_day` (`date_day`),
+                KEY `id_shop_date` (`id_shop`, `date_day`),
+                KEY `source_type` (`source_type`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+            $sql[] = 'CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_order_attribution` (
+                `id_order` INT UNSIGNED NOT NULL,
+                `id_shop` INT UNSIGNED NOT NULL DEFAULT 0,
+                `date_add` DATETIME NOT NULL,
+                `country_iso` VARCHAR(8) NOT NULL DEFAULT "",
+                `country_name` VARCHAR(128) NOT NULL DEFAULT "",
+                `source_type` VARCHAR(32) NOT NULL,
+                `source_domain` VARCHAR(190) NOT NULL DEFAULT "",
+                PRIMARY KEY (`id_order`),
+                KEY `id_shop_date_add` (`id_shop`, `date_add`),
+                KEY `source_type` (`source_type`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+            $sql[] = 'CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_pending_source` (
+                `id_connections` INT UNSIGNED NOT NULL,
+                `date_day` DATE NOT NULL,
+                `source_type` VARCHAR(32) NOT NULL,
+                `source_domain` VARCHAR(190) NOT NULL,
+                `utm_source` VARCHAR(190) NOT NULL,
+                `utm_medium` VARCHAR(190) NOT NULL,
+                `utm_campaign` VARCHAR(190) NOT NULL,
+                PRIMARY KEY (`id_connections`),
+                KEY `date_day` (`date_day`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
+
+        }
+
         foreach ($sql as $query) {
             if (!Db::getInstance()->execute($query)) {
                 return false;
@@ -173,7 +237,12 @@ class Jooim_dbcleaner extends Module
             && $this->addColumnIfMissing('jooim_dbcleaner_log', 'deleted_guests', 'INT UNSIGNED NOT NULL DEFAULT 0 AFTER `status`')
             && $this->addColumnIfMissing('jooim_dbcleaner_log', 'deleted_orphan_connections_source', 'INT UNSIGNED NOT NULL DEFAULT 0 AFTER `deleted_connections_page`')
             && $this->addColumnIfMissing('jooim_dbcleaner_log', 'deleted_orphan_connections_page', 'INT UNSIGNED NOT NULL DEFAULT 0 AFTER `deleted_orphan_connections_source`')
-            && $this->ensureIndex('jooim_dbcleaner_log', 'id_shop_date_add', '`id_shop`, `date_add`');
+            && $this->ensureIndex('jooim_dbcleaner_log', 'id_shop_date_add', '`id_shop`, `date_add`')
+            && (!$aggregate || (
+                $this->addColumnIfMissing('jooim_dbcleaner_traffic_daily', 'id_shop', 'INT UNSIGNED NOT NULL DEFAULT 0')
+                && $this->addColumnIfMissing('jooim_dbcleaner_traffic_daily', 'orders', 'INT UNSIGNED NOT NULL DEFAULT 0')
+                && $this->ensureTrafficDailyUniqueIndex()
+            ));
     }
 
     protected function addColumnIfMissing($table, $column, $definition)
@@ -217,15 +286,16 @@ class Jooim_dbcleaner extends Module
             WHERE table_schema = "'.pSQL(_DB_NAME_).'"
               AND table_name = "'.pSQL(_DB_PREFIX_.'jooim_dbcleaner_traffic_daily').'"
               AND index_name = "uniq_daily_source"
-            ORDER BY seq_in_index ASC');
-        $firstColumn = isset($rows[0]['column_name']) ? (string) $rows[0]['column_name'] : '';
-        if ($firstColumn === 'id_shop') {
+            ORDER BY seq_in_index ASC', true, false);
+        if (!is_array($rows)) {
+            return false;
+        }
+        if (array_column($rows, 'column_name') === array('id_shop', 'date_day', 'source_type', 'source_domain', 'utm_source', 'utm_medium', 'utm_campaign')) {
             return true;
         }
-        if ($rows) {
-            Db::getInstance()->execute('ALTER TABLE `'._DB_PREFIX_.'jooim_dbcleaner_traffic_daily` DROP INDEX `uniq_daily_source`');
-        }
-        return (bool) Db::getInstance()->execute('ALTER TABLE `'._DB_PREFIX_.'jooim_dbcleaner_traffic_daily` ADD UNIQUE KEY `uniq_daily_source` (`id_shop`, `date_day`, `source_type`, `source_domain`(120), `utm_source`(80), `utm_medium`(80), `utm_campaign`(120))');
+        return (bool) Db::getInstance()->execute('ALTER TABLE `'._DB_PREFIX_.'jooim_dbcleaner_traffic_daily` '
+            .($rows ? 'DROP INDEX `uniq_daily_source`, ' : '')
+            .'ADD UNIQUE KEY `uniq_daily_source` (`id_shop`, `date_day`, `source_type`, `source_domain`(120), `utm_source`(80), `utm_medium`(80), `utm_campaign`(120))');
     }
 
     protected function uninstallSql()
@@ -233,7 +303,8 @@ class Jooim_dbcleaner extends Module
         return Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_log`')
             && Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_traffic_daily`')
             && Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_order_source_daily`')
-            && Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_order_attribution`');
+            && Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_order_attribution`')
+            && Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jooim_dbcleaner_pending_source`');
     }
 
     public function getContent()
@@ -258,8 +329,11 @@ class Jooim_dbcleaner extends Module
         $output = '';
 
         if (Tools::isSubmit('submitJooimDbcleaner')) {
-            $this->postProcessConfiguration();
-            $output .= $this->displayConfirmation($this->l('Settings updated.'));
+            if ($this->postProcessConfiguration()) {
+                $output .= $this->displayConfirmation($this->l('Settings updated.'));
+            } else {
+                $output .= $this->displayError($this->l('Unable to update the module database schema.'));
+            }
         }
 
         if (Tools::isSubmit('submitJooimDbcleanerRegenerateToken')) {
@@ -343,6 +417,8 @@ class Jooim_dbcleaner extends Module
         Configuration::updateValue(self::CONFIG_MAX_RUNTIME, max(15, (int) Tools::getValue(self::CONFIG_MAX_RUNTIME)));
         Configuration::updateValue(self::CONFIG_CLEAN_ORPHANS, (int) Tools::getValue(self::CONFIG_CLEAN_ORPHANS));
         Configuration::updateValue(self::CONFIG_CLEAR_LAYERED, (int) Tools::getValue(self::CONFIG_CLEAR_LAYERED));
+        return Configuration::updateValue(self::CONFIG_STATS_RETENTION, max(30, min(36500, (int) Tools::getValue(self::CONFIG_STATS_RETENTION, 730))))
+            && Configuration::updateValue(self::CONFIG_AGGREGATE, (int) Tools::getValue(self::CONFIG_AGGREGATE) === 1 ? 1 : 0);
     }
 
     protected function registerFooterAttributionHook()
@@ -891,6 +967,8 @@ class Jooim_dbcleaner extends Module
             self::CONFIG_MAX_RUNTIME => (int) Configuration::get(self::CONFIG_MAX_RUNTIME),
             self::CONFIG_CLEAN_ORPHANS => (int) Configuration::get(self::CONFIG_CLEAN_ORPHANS),
             self::CONFIG_CLEAR_LAYERED => (int) Configuration::get(self::CONFIG_CLEAR_LAYERED),
+            self::CONFIG_AGGREGATE => (int) Configuration::get(self::CONFIG_AGGREGATE),
+            self::CONFIG_STATS_RETENTION => JooimDbcleanerTools::statisticsRetentionDays(),
         );
 
         $fields = array(
@@ -970,6 +1048,21 @@ class Jooim_dbcleaner extends Module
                             array('id' => 'layered_off', 'value' => 0, 'label' => $this->l('No')),
                         ),
                     ),
+                    array(
+                        'type' => 'switch',
+                        'label' => $this->l('Aggregate traffic source stats before deletion'),
+                        'name' => self::CONFIG_AGGREGATE,
+                        'is_bool' => true,
+                        'values' => array(
+                            array('id' => 'aggregate_on', 'value' => 1, 'label' => $this->l('Yes')),
+                            array('id' => 'aggregate_off', 'value' => 0, 'label' => $this->l('No')),
+                        ),
+                    ),
+                    array(
+                        'type' => 'text',
+                        'label' => $this->l('Aggregated stats retention days'),
+                        'name' => self::CONFIG_STATS_RETENTION,
+                    ),
                 ),
                 'submit' => array(
                     'title' => $this->l('Save'),
@@ -1039,14 +1132,16 @@ class Jooim_dbcleaner extends Module
 
     protected function renderStatisticsPanel()
     {
-        $html = '<div class="alert alert-info">'.$this->l('Historical statistics saved by earlier module versions are displayed below. This module does not collect new statistics.').'</div>';
+        $enabled = (int) Configuration::get(self::CONFIG_AGGREGATE) === 1;
+        $html = '<div class="alert alert-info">'.$this->l('Aggregate traffic source stats before deletion')
+            .' <strong>'.($enabled ? $this->l('Yes') : $this->l('No')).'</strong></div>';
         return $html.$this->renderTrafficPanel().$this->renderOrdersByCountryPanel();
     }
 
     protected function renderTrafficPanel()
     {
         if (!JooimDbcleanerTools::tableExists('jooim_dbcleaner_traffic_daily')) {
-            return '<div class="panel"><h3>'.$this->l('Aggregated traffic source stats').'</h3><p>'.$this->l('No historical statistics are available for this installation.').'</p></div>';
+            return '<div class="panel"><h3>'.$this->l('Aggregated traffic source stats').'</h3><p>'.$this->l('No aggregated traffic data yet.').'</p></div>';
         }
         $perPage = $this->getPerPage('traffic_per_page', 20);
         $page = $this->getPageNumber('traffic_page');
@@ -1078,7 +1173,7 @@ class Jooim_dbcleaner extends Module
     protected function renderOrdersByCountryPanel()
     {
         if (!JooimDbcleanerTools::tableExists('jooim_dbcleaner_order_source_daily')) {
-            return '<div class="panel"><h3>'.$this->l('Orders by country, source type and domain').'</h3><p>'.$this->l('No historical statistics are available for this installation.').'</p></div>';
+            return '<div class="panel"><h3>'.$this->l('Orders by country, source type and domain').'</h3><p>'.$this->l('No order source statistics yet.').'</p></div>';
         }
         $perPage = $this->getPerPage('orders_per_page', 20);
         $page = $this->getPageNumber('orders_page');

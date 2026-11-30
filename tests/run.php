@@ -5,7 +5,7 @@ define('_DB_PREFIX_', 'custom_');
 define('_DB_NAME_', 'test');
 define('_MYSQL_ENGINE_', 'InnoDB');
 function pSQL($value, $html = false) { return str_replace("'", "''", $value); }
-class Module { public $version = '1.00.04'; }
+class Module { public $version = '1.00.05'; }
 class Configuration {
     public static $values = array();
     public static $failKey = '';
@@ -18,6 +18,7 @@ class Configuration {
 }
 class Tools {
     public static $request = array();
+    public static function strtolower($s) { return strtolower($s); }
     public static function substr($s, $start, $length) { return substr($s, $start, $length); }
     public static function getValue($key, $default = false) { return isset(self::$request[$key]) ? self::$request[$key] : $default; }
 }
@@ -33,6 +34,8 @@ class Db {
     public $released = 0;
     public $failSelect = false;
     public $failDelete = false;
+    public $failWriteTable = '';
+    public $transactional = true;
     public $afterDelete;
     public $logs = array();
     private $affected = 0;
@@ -47,6 +50,11 @@ class Db {
         if (strpos($sql, 'RELEASE_LOCK(') !== false) { check(!$cache, 'unlock bypasses cache'); ++$this->released; return array(array('released_lock' => 1)); }
         if (strpos($sql, 'information_schema.tables') !== false) {
             if (strpos($sql, 'SUM(') !== false) { return array(array('database_size_mb' => 1)); }
+            if (strpos($sql, "engine = 'InnoDB'") !== false) {
+                $filter = substr($sql, strpos($sql, 'table_name IN (') + strlen('table_name IN ('));
+                $count = $this->pdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN (".$filter)->fetchColumn();
+                return array(array('total' => $this->transactional ? $count : 0));
+            }
             preg_match('/table_name = "([^"]+)"/', $sql, $m);
             $q = $this->pdo->prepare("SELECT COUNT(*) AS found_table FROM sqlite_master WHERE type='table' AND name=?");
             $q->execute(array($m[1])); return $q->fetchAll(PDO::FETCH_ASSOC);
@@ -65,8 +73,14 @@ class Db {
         return $this->pdo->query($this->translate($sql))->fetchAll(PDO::FETCH_ASSOC);
     }
     private function translate($sql) {
+        if ($sql === 'START TRANSACTION') { return 'BEGIN TRANSACTION'; }
+        if (strpos($sql, ' ON DUPLICATE KEY UPDATE ') !== false) {
+            $sql = str_replace(' ON DUPLICATE KEY UPDATE ', ' ON CONFLICT DO UPDATE SET ', $sql);
+            $sql = preg_replace('/VALUES\((\w+)\)/', 'excluded.$1', $sql);
+        }
         $sql = preg_replace('/DATE_SUB\(NOW\(\), INTERVAL (\d+) DAY\)/', "datetime('now', '-$1 days')", $sql);
         $sql = preg_replace('/DATE_SUB\(CURDATE\(\), INTERVAL (\d+) DAY\)/', "date('now', '-$1 days')", $sql);
+        $sql = str_replace('GREATEST(1,', 'MAX(1,', $sql);
         // SQLite builds without DELETE LIMIT: preserve the row limit using rowid.
         if (preg_match('/^DELETE FROM (`[^`]+`)\s+WHERE (.*)\s+LIMIT (\d+)$/s', trim($sql), $m)) {
             $sql = 'DELETE FROM '.$m[1].' WHERE rowid IN (SELECT rowid FROM '.$m[1].' WHERE '.$m[2].' LIMIT '.$m[3].')';
@@ -75,7 +89,7 @@ class Db {
     }
     public function execute($sql) {
         $this->queries[] = $sql;
-        if ($this->failDelete) { return false; }
+        if ($this->failDelete || ($this->failWriteTable !== '' && strpos($sql, 'INSERT INTO `custom_'.$this->failWriteTable.'`') === 0)) { return false; }
         $this->affected = $this->pdo->exec($this->translate($sql));
         if ($this->afterDelete) { call_user_func($this->afterDelete, $sql); }
         return true;
@@ -176,7 +190,7 @@ check(!$m->ensureDatabaseSchema() && !Configuration::get('JOOIM_DBCLEANER_SCHEMA
 $m->ok = true; Configuration::$failKey = Jooim_dbcleaner::CONFIG_CLEAN_ORPHANS;
 check(!$m->ensureDatabaseSchema() && !Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION'), 'failed defaults never marked upgraded');
 Configuration::$failKey = '';
-check($m->ensureDatabaseSchema() && Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION') === '1.00.04', 'successful upgrade version recorded');
+check($m->ensureDatabaseSchema() && Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION') === '1.00.05', 'successful upgrade version recorded');
 
 
 Configuration::$values = array(
@@ -195,6 +209,7 @@ class StatisticsProbe extends Jooim_dbcleaner {
     public function activeTab() { return $this->getActiveTab(); }
     public function tabs() { return $this->renderTabs(); }
     public function content() { return $this->renderActiveTabContent(); }
+    public function saveSettings() { return $this->postProcessConfiguration(); }
     protected function getAdminBaseUrl(array $extra = array()) { return 'index.php?'.http_build_query($extra); }
     protected function getShopScopeSql($alias = '') { return $this->shopId ? ' AND '.$alias.'.id_shop = '.$this->shopId : ''; }
     protected function renderFilterForm($tab, $prefix, $exportType = '') {
@@ -208,8 +223,11 @@ Tools::$request = array('jooim_tab' => 'stats');
 check($m->activeTab() === 'stats', 'Statistics tab accepted');
 check(strpos($m->tabs(), 'Statistics') !== false && strpos($m->tabs(), 'class="active"') !== false, 'Statistics navigation visible and active');
 $html = $m->content();
-check(substr_count($html, 'No historical statistics are available') === 2, 'fresh installation without legacy tables renders empty panels');
-check(strpos($html, 'does not collect new statistics') !== false, 'historical-only behavior explained');
+check(strpos($html, 'No aggregated traffic data yet.') !== false && strpos($html, 'No order source statistics yet.') !== false, 'fresh installation without report tables renders empty panels');
+check(strpos($html, 'Aggregate traffic source stats before deletion <strong>No</strong>') !== false, 'aggregation status off displayed');
+Configuration::$values[Jooim_dbcleaner::CONFIG_AGGREGATE] = 1;
+check(strpos($m->content(), 'Aggregate traffic source stats before deletion <strong>Yes</strong>') !== false, 'aggregation status on displayed');
+Configuration::$values[Jooim_dbcleaner::CONFIG_AGGREGATE] = 0;
 $db->pdo->exec('CREATE TABLE custom_jooim_dbcleaner_traffic_daily (date_day TEXT, id_shop INTEGER, source_type TEXT, source_domain TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, visits INTEGER, pageviews INTEGER, orders INTEGER)');
 $db->pdo->exec('CREATE TABLE custom_jooim_dbcleaner_order_source_daily (date_day TEXT, id_shop INTEGER, country_iso TEXT, country_name TEXT, source_type TEXT, source_domain TEXT, orders INTEGER)');
 for ($i = 0; $i < 25; $i++) {
@@ -228,4 +246,11 @@ check(strpos($html, 'No aggregated traffic data yet.') !== false, 'statistics fi
 check(!count(array_filter($db->queries, function ($q) { return strpos($q, 'DELETE') === 0; })), 'statistics rendering does not delete data');
 Tools::$request = array('jooim_tab' => 'invalid');
 check($m->activeTab() === 'settings', 'unknown tab falls back to settings');
+Tools::$request = array(Jooim_dbcleaner::CONFIG_AGGREGATE => '1', Jooim_dbcleaner::CONFIG_STATS_RETENTION => '90');
+check($m->saveSettings() && Configuration::get(Jooim_dbcleaner::CONFIG_AGGREGATE) === 1
+    && JooimDbcleanerTools::statisticsRetentionDays() === 90, 'aggregation and retention saved together');
+Tools::$request = array(Jooim_dbcleaner::CONFIG_AGGREGATE => '0', Jooim_dbcleaner::CONFIG_STATS_RETENTION => '5');
+check($m->saveSettings() && Configuration::get(Jooim_dbcleaner::CONFIG_AGGREGATE) === 0
+    && JooimDbcleanerTools::statisticsRetentionDays() === 30, 'aggregation can be disabled and minimum retention is enforced');
+
 echo "All cleaner, upgrade and Statistics tab regression tests passed.\n";

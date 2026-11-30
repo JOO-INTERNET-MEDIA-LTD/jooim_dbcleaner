@@ -1,0 +1,320 @@
+{
+  "language": "en",
+  "title": "Manual",
+  "settings": "Settings",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Settings",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Enable cleanup",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "On allows manual and scheduled deletion; Off stops both while keeping the configuration. These statistics tables are shared across shops. Back up before enabling cleanup.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Retention days for connection records",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Keep parent connection records for this many days. Related page/source rows are deleted first; anonymous guests are removed only when no connection, cart or customer link remains.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Retention days for connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Delete old source records by their own date, independently of parent connection retention. Seven days keeps one week of raw source data. Shorter retention permanently reduces source history.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Batch size",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maximum main connection records per batch. Start with 1000–5000; smaller batches reduce lock duration but need more runs.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximum batches per run",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maximum batches in one execution. Batch size multiplied by this value estimates the upper number of parent connections processed; related-row counts can be higher.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maximum runtime per execution (seconds)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Time budget checked between SQL operations, not an interrupt of an executing query. A single query can exceed this limit. Lower it if cleanup slows the shop.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Delete orphaned statistics rows",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "On removes page/source rows whose parent connection no longer exists. Off leaves such rows untouched. This is not deletion of customer orders.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Clear ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "On empties the faceted-search block cache using TRUNCATE. It does not remove products, categories or the price index; the search module must rebuild its cache. Enable only for a known cache issue.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Aggregate traffic source stats before deletion",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "On saves daily visit, pageview and attributable order totals when expired connections are cleaned. Off deletes according to the raw-data rules without saving new totals. Existing reports remain until their retention expires.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Aggregated stats retention days",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Enter 30–36500 days for keeping daily summaries. The default is 730. This does not change how long PrestaShop keeps raw connections or sources.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operations",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Run cleanup now",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Run actual deletion with the saved retention, batches and runtime settings. This is irreversible without a backup, not a preview. Confirm that cleanup is enabled and the retention is correct.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Regenerate cron token",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalidate the previous private cron URL. Replace it in your scheduler; never share the new URL publicly.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Save",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Save applies the current form to the selected shop; changing a switch/select alone does not save. In GA4 the save covers Measurement, Orders and Advanced together; the banner’s separate forms are saved independently.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update check",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Check the latest stable GitHub release metadata. It does not download or install code. The installed version, latest version and UTC check time are different values; unavailable is not the same as up to date. Install only the release installation ZIP with its SHA256.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistics filters",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Date from (traffic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Include statistics from this date. Filtering does not change retention or delete rows.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Date to (traffic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Include statistics through this date. Use a date not earlier than Date from.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Type (traffic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "All types shows all recorded source types. A selected recorded type limits the statistics to that source type.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domain (traffic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "All domains shows all recorded source domains. A selected domain filters the report to that domain; it does not block visits.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rows per page (traffic)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choose 10, 20, 50, 100 or 200 report rows per page. This changes pagination, not cleanup batch size.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Date from (orders)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Include statistics from this date. Filtering does not change retention or delete rows.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Date to (orders)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Include statistics through this date. Use a date not earlier than Date from.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Type (orders)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "All types shows all recorded source types. A selected recorded type limits the statistics to that source type.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domain (orders)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "All domains shows all recorded source domains. A selected domain filters the report to that domain; it does not block visits.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rows per page (orders)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choose 10, 20, 50, 100 or 200 report rows per page. This changes pagination, not cleanup batch size.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Date from (logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Include statistics from this date. Filtering does not change retention or delete rows.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Date to (logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Include statistics through this date. Use a date not earlier than Date from.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rows per page (logs)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choose 10, 20, 50, 100 or 200 report rows per page. This changes pagination, not cleanup batch size.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.",
+      "default": "Default",
+      "expected": "What to enter / choose",
+      "choices": "Available choices",
+      "on": "On",
+      "off": "Off",
+      "empty": "Empty",
+      "action": "Action; no saved value",
+      "dynamic": "Depends on the shop / selected language"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

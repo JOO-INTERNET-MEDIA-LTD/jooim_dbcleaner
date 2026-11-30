@@ -1,0 +1,320 @@
+{
+  "language": "es",
+  "title": "Manual",
+  "settings": "Ajustes",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Ajustes",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Configuración",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Activar limpieza",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Activado permite la eliminación manual y programada; Desactivado detiene ambas conservando la configuración. Estas tablas estadísticas se comparten entre tiendas. Haga una copia de seguridad antes de activar la limpieza.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Días de conservación de registros de conexión",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Conserve los registros de conexión principales durante este número de días. Primero se eliminan las filas relacionadas de páginas y fuentes; los invitados anónimos solo se eliminan si no queda ningún vínculo con conexiones, carritos o clientes.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Días de conservación de connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Elimine los registros antiguos de fuentes según su propia fecha, independientemente de la conservación de conexiones principales. Siete días conserva una semana de datos brutos de fuentes. Una conservación menor reduce permanentemente el historial de fuentes.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Tamaño del lote",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Máximo de registros principales de conexión por lote. Empiece con 1000–5000; los lotes menores reducen la duración de los bloqueos, pero requieren más ejecuciones.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Máximo de lotes por ejecución",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Máximo de lotes en una ejecución. El tamaño del lote multiplicado por este valor estima el máximo de conexiones principales procesadas; el número de filas relacionadas puede ser mayor.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Duración máxima por ejecución (segundos)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Tiempo disponible comprobado entre operaciones SQL; no interrumpe una consulta en ejecución. Una sola consulta puede superar este límite. Redúzcalo si la limpieza ralentiza la tienda.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Eliminar filas estadísticas huérfanas",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Activado elimina filas de páginas o fuentes cuya conexión principal ya no existe. Desactivado las deja intactas. No se trata de eliminar pedidos de clientes.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Vaciar ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Activado vacía la caché de bloques de búsqueda por facetas mediante TRUNCATE. No elimina productos, categorías ni el índice de precios; el módulo de búsqueda debe reconstruir su caché. Actívelo solo para un problema de caché identificado.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agregar estadísticas de fuentes de tráfico antes de eliminar",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Activado guarda los totales diarios de visitas, páginas vistas y pedidos atribuibles al limpiar conexiones antiguas. Desactivado elimina datos según las reglas sin crear nuevos totales. Los informes guardados se conservan hasta que caduquen.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Días de retención de estadísticas agregadas",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Introduce entre 30 y 36500 días para conservar los resúmenes diarios. El valor inicial es 730. No cambia la retención de conexiones ni fuentes originales en PrestaShop.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operaciones",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Ejecutar limpieza ahora",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Ejecute una eliminación real con los ajustes guardados de conservación, lotes y duración. Es irreversible sin copia de seguridad, no es una vista previa. Confirme que la limpieza está activada y que la conservación es correcta.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Regenerar token cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalide la URL cron privada anterior. Sustitúyala en el programador; nunca comparta públicamente la nueva URL.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar aplica el formulario actual a la tienda seleccionada; cambiar solamente un interruptor o selector no guarda los cambios. En GA4, el guardado abarca Medición, Pedidos y Avanzado conjuntamente; los formularios separados del banner se guardan de forma independiente.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Comprobación de actualizaciones",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Compruebe los metadatos de la última versión estable de GitHub. No descarga ni instala código. La versión instalada, la última versión y la hora de comprobación UTC son valores diferentes; no disponible no significa actualizado. Instale únicamente el ZIP de instalación de la versión con su SHA256.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtros estadísticos",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Fecha desde (tráfico)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluya estadísticas desde esta fecha. Filtrar no cambia la conservación ni elimina filas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Fecha hasta (tráfico)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluya estadísticas hasta esta fecha, inclusive. Use una fecha no anterior a Fecha desde.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tipo (tráfico)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Todos los tipos muestra todos los tipos de fuentes registrados. Seleccionar un tipo registrado limita las estadísticas a ese tipo.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Dominio (tráfico)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Todos los dominios muestra todos los dominios de origen registrados. Seleccionar un dominio filtra el informe por ese dominio; no bloquea visitas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Filas por página (tráfico)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Elija 10, 20, 50, 100 o 200 filas de informe por página. Cambia la paginación, no el tamaño del lote de limpieza.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Fecha desde (pedidos)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluya estadísticas desde esta fecha. Filtrar no cambia la conservación ni elimina filas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Fecha hasta (pedidos)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluya estadísticas hasta esta fecha, inclusive. Use una fecha no anterior a Fecha desde.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tipo (pedidos)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Todos los tipos muestra todos los tipos de fuentes registrados. Seleccionar un tipo registrado limita las estadísticas a ese tipo.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Dominio (pedidos)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Todos los dominios muestra todos los dominios de origen registrados. Seleccionar un dominio filtra el informe por ese dominio; no bloquea visitas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Filas por página (pedidos)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Elija 10, 20, 50, 100 o 200 filas de informe por página. Cambia la paginación, no el tamaño del lote de limpieza.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Fecha desde (registros)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluya estadísticas desde esta fecha. Filtrar no cambia la conservación ni elimina filas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Fecha hasta (registros)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluya estadísticas hasta esta fecha, inclusive. Use una fecha no anterior a Fecha desde.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Filas por página (registros)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Elija 10, 20, 50, 100 o 200 filas de informe por página. Cambia la paginación, no el tamaño del lote de limpieza.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Busque la misma pestaña y el mismo nombre de ajuste que en el formulario de configuración. Cada entrada explica su efecto, qué introducir y las opciones disponibles. Cambie los ajustes de una tienda y después use el botón Guardar de esa sección.",
+      "default": "Valor predeterminado",
+      "expected": "Qué introducir / elegir",
+      "choices": "Opciones disponibles",
+      "on": "Activado",
+      "off": "Desactivado",
+      "empty": "Vacío",
+      "action": "Acción; sin valor guardado",
+      "dynamic": "Depende de la tienda / del idioma seleccionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

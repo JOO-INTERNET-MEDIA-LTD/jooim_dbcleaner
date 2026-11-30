@@ -1,0 +1,320 @@
+{
+  "language": "mt",
+  "title": "Manwal",
+  "settings": "Konfigurazzjoni",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Konfigurazzjoni",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Attiva t-tindif",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Mixgħul jippermetti tħassir manwali u skedat; Mitfi jwaqqaf it-tnejn filwaqt li jżomm il-konfigurazzjoni. Dawn it-tabelli tal-istatistika huma kondiviżi bejn il-ħwienet. Agħmel backup qabel tattiva t-tindif.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Jiem ta' żamma tar-rekords tal-konnessjoni",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Żomm ir-rekords ewlenin tal-konnessjonijiet għal dan l-għadd ta’ jiem. Ringieli relatati ta’ paġni/sorsi jitħassru l-ewwel; mistednin anonimi jitneħħew biss meta ma jibqa’ ebda rabta ma’ konnessjoni, basket jew klijent.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Jiem ta' żamma ta' connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Ħassar rekords qodma tas-sorsi skont id-data tagħhom stess, indipendentement miż-żamma tal-konnessjoni ewlenija. Sebat ijiem iżommu ġimgħa ta’ data mhux ipproċessata tas-sorsi. Żamma iqsar tnaqqas permanentement l-istorja tas-sorsi.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Daqs tal-lott",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Massimu ta’ rekords prinċipali tal-konnessjonijiet għal kull lott. Ibda b’1000–5000; lottijiet iżgħar inaqqsu t-tul tal-illokkjar iżda jeħtieġu aktar eżekuzzjonijiet.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Lottijiet massimi għal kull eżekuzzjoni",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Massimu ta’ lottijiet f’eżekuzzjoni waħda. Id-daqs tal-lott immultiplikat b’dan il-valur jistma l-għadd massimu ta’ konnessjonijiet ewlenin ipproċessati; l-għadd ta’ ringieli relatati jista’ jkun ogħla.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Ħin massimu għal kull eżekuzzjoni (sekondi)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Baġit ta’ ħin iċċekkjat bejn operazzjonijiet SQL, mhux interruzzjoni ta’ query għaddejja. Query waħda tista’ taqbeż dan il-limitu. Naqqsu jekk it-tindif inaqqas il-veloċità tal-ħanut.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Ħassar ringieli statistiċi orfni",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Mixgħul ineħħi ringieli ta’ paġni/sorsi li l-konnessjoni ewlenija tagħhom m’għadhiex teżisti. Mitfi jħallihom mhux mittiefsa. Dan mhuwiex tħassir ta’ ordnijiet tal-klijenti.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Naddaf ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Mixgħul ibattal il-cache tal-blokka tat-tiftix b’filtri permezz ta’ TRUNCATE. Ma jneħħix prodotti, kategoriji jew l-indiċi tal-prezzijiet; il-modulu tat-tiftix irid jerġa’ jibni l-cache. Attiva biss għal problema magħrufa tal-cache.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Issejvja statistika aggregata tat-traffiku qabel it-tħassir",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Mixgħul isalva t-totali ta’ kuljum taż-żjarat, il-wirjiet tal-paġni u l-ordnijiet attribwibbli waqt it-tindif ta’ konnessjonijiet skaduti. Mitfi jħassar skont ir-regoli mingħajr totali ġodda. Ir-rapporti eżistenti jinżammu sal-iskadenza.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Jiem taż-żamma tal-istatistika aggregata",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Daħħal bejn 30 u 36500 jum biex jinżammu s-sommarji ta’ kuljum. Il-valur awtomatiku huwa 730. Iż-żamma tal-konnessjonijiet u s-sorsi oriġinali fi PrestaShop ma tinbidilx.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operazzjonijiet",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Mexxi t-tindif issa",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Wettaq tħassir reali bis-settings issejvjati taż-żamma, lottijiet u ħin. Mingħajr backup huwa irriversibbli, mhux previżjoni. Ikkonferma li t-tindif huwa attivat u ż-żamma korretta.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Iġġenera mill-ġdid it-token cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalida l-URL privat preċedenti tal-cron. Ibdel fil-pjanifikatur; qatt taqsam il-URL il-ġdid pubblikament.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Issejvja",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Issejvja tapplika l-formola attwali għall-ħanut magħżul; bidla fi swiċċ jew lista waħedha ma tissejvjax. Fil-GA4 l-issejvjar ikopri l-Kejl, l-Ordnijiet u l-Avvanzat flimkien; il-formoli separati tal-banner jiġu ssejvjati indipendentement.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verifika għall-aġġornamenti",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Iċċekkja l-metadata tal-aħħar rilaxx stabbli ta’ GitHub. Ma jniżżilx jew jinstalla kodiċi. Il-verżjoni installata, l-aħħar verżjoni u l-ħin tal-kontroll UTC huma valuri differenti; mhux disponibbli ma jfissirx aġġornat. Installa biss iż-ZIP tal-installazzjoni tar-rilaxx bis-SHA256 tiegħu.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtri tal-istatistika",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Data minn (traffiku)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludi statistika minn din id-data. Il-filtrazzjoni ma tbiddilx iż-żamma u ma tħassarx ringieli.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Data sa (traffiku)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludi statistika sa din id-data inkluża. Uża data mhux qabel Data minn.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tip (traffiku)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "It-tipi kollha turi t-tipi kollha tas-sorsi rreġistrati. Tip irreġistrat magħżul jillimita l-istatistika għal dak it-tip.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Dominju (traffiku)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Id-dominji kollha turi d-dominji kollha tas-sorsi rreġistrati. Dominju magħżul jiffiltra r-rapport għalih; ma jimblokkax żjarat.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Ringieli għal kull paġna (traffiku)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Agħżel 10, 20, 50, 100 jew 200 ringiela tar-rapport kull paġna. Dan ibiddel il-paġinazzjoni, mhux id-daqs tal-lott tat-tindif.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Data minn (ordnijiet)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludi statistika minn din id-data. Il-filtrazzjoni ma tbiddilx iż-żamma u ma tħassarx ringieli.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Data sa (ordnijiet)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludi statistika sa din id-data inkluża. Uża data mhux qabel Data minn.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tip (ordnijiet)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "It-tipi kollha turi t-tipi kollha tas-sorsi rreġistrati. Tip irreġistrat magħżul jillimita l-istatistika għal dak it-tip.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Dominju (ordnijiet)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Id-dominji kollha turi d-dominji kollha tas-sorsi rreġistrati. Dominju magħżul jiffiltra r-rapport għalih; ma jimblokkax żjarat.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Ringieli għal kull paġna (ordnijiet)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Agħżel 10, 20, 50, 100 jew 200 ringiela tar-rapport kull paġna. Dan ibiddel il-paġinazzjoni, mhux id-daqs tal-lott tat-tindif.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Data minn (logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludi statistika minn din id-data. Il-filtrazzjoni ma tbiddilx iż-żamma u ma tħassarx ringieli.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Data sa (logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludi statistika sa din id-data inkluża. Uża data mhux qabel Data minn.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Ringieli għal kull paġna (logs)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Agħżel 10, 20, 50, 100 jew 200 ringiela tar-rapport kull paġna. Dan ibiddel il-paġinazzjoni, mhux id-daqs tal-lott tat-tindif.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sib l-istess tab u isem tas-setting bħal fil-formola tal-konfigurazzjoni. Kull entrata tispjega l-effett, x’għandek iddaħħal u l-għażliet disponibbli. Ibdel is-settings għal ħanut wieħed, imbagħad uża l-buttuna Issejvja ta’ dik it-taqsima.",
+      "default": "Valur predefinit",
+      "expected": "X'għandek iddaħħal / tagħżel",
+      "choices": "Għażliet disponibbli",
+      "on": "Mixgħul",
+      "off": "Mitfi",
+      "empty": "Vojt",
+      "action": "Azzjoni; ebda valur maħżun",
+      "dynamic": "Skont il-ħanut / il-lingwa magħżula"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "language": "fr",
+  "title": "Manuel",
+  "settings": "Paramètres",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Paramètres",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Paramètres",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Activer le nettoyage",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Activé autorise la suppression manuelle et planifiée ; Désactivé arrête les deux en conservant la configuration. Ces tables statistiques sont partagées entre les boutiques. Faites une sauvegarde avant d’activer le nettoyage.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Jours de conservation des connexions",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Conservez les enregistrements de connexion parents pendant ce nombre de jours. Les lignes de page/source associées sont supprimées d’abord ; les visiteurs anonymes ne sont supprimés que s’il ne reste aucun lien avec une connexion, un panier ou un client.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Jours de conservation de connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Supprimez les anciens enregistrements de source selon leur propre date, indépendamment de la conservation des connexions parentes. Sept jours conservent une semaine de données de source brutes. Une conservation plus courte réduit définitivement l’historique des sources.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Taille du lot",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Nombre maximal de connexions principales par lot. Commencez par 1000–5000 ; des lots plus petits réduisent la durée des verrouillages mais exigent davantage d’exécutions.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Nombre maximal de lots par exécution",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Nombre maximal de lots par exécution. La taille du lot multipliée par cette valeur estime le nombre maximal de connexions parentes traitées ; le nombre de lignes associées peut être supérieur.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Durée maximale par exécution (secondes)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Budget de temps vérifié entre les opérations SQL, sans interrompre une requête en cours. Une seule requête peut dépasser cette limite. Réduisez-la si le nettoyage ralentit la boutique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Supprimer les lignes statistiques orphelines",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Activé supprime les lignes de page/source dont la connexion parente n’existe plus. Désactivé les laisse intactes. Il ne s’agit pas de supprimer des commandes clients.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Vider ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Activé vide le cache des blocs de recherche à facettes avec TRUNCATE. Cela ne supprime ni produits, ni catégories, ni index des prix ; le module de recherche doit reconstruire son cache. Activez uniquement pour un problème de cache identifié.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agréger les statistiques des sources de trafic avant suppression",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Activé enregistre les totaux quotidiens des visites, pages vues et commandes attribuables lors du nettoyage des connexions expirées. Désactivé supprime les données brutes selon les règles sans produire de nouveaux totaux. Les rapports existants restent disponibles jusqu’à expiration.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Jours de conservation des statistiques agrégées",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Saisissez de 30 à 36500 jours de conservation des synthèses quotidiennes. La valeur par défaut est 730. Les durées des connexions et sources brutes de PrestaShop ne changent pas.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Opérations",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Exécuter le nettoyage maintenant",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Exécutez une suppression réelle avec les réglages de conservation, de lots et de durée enregistrés. Cette action est irréversible sans sauvegarde ; ce n’est pas un aperçu. Vérifiez que le nettoyage est activé et que la conservation est correcte.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Régénérer le jeton cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalidez l’ancienne URL cron privée. Remplacez-la dans votre planificateur ; ne partagez jamais la nouvelle URL publiquement.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Enregistrer",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Enregistrer applique le formulaire actuel à la boutique sélectionnée ; modifier un interrupteur ou une sélection ne suffit pas. Dans GA4, l’enregistrement couvre ensemble Mesure, Commandes et Avancé ; les formulaires distincts de la bannière sont enregistrés indépendamment.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Vérification des mises à jour",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Vérifiez les métadonnées de la dernière version stable sur GitHub. Aucun code n’est téléchargé ni installé. La version installée, la dernière version et l’heure de vérification UTC sont des valeurs différentes ; indisponible ne signifie pas à jour. Installez uniquement le ZIP d’installation de la version, accompagné de son SHA256.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtres statistiques",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Date de début (trafic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluez les statistiques à partir de cette date. Le filtrage ne modifie pas la conservation et ne supprime aucune ligne.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Date de fin (trafic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluez les statistiques jusqu’à cette date comprise. Utilisez une date non antérieure à Date de début.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Type (trafic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Tous les types affiche tous les types de sources enregistrés. Choisir un type enregistré limite les statistiques à ce type.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domaine (trafic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Tous les domaines affiche tous les domaines sources enregistrés. Choisir un domaine filtre le rapport sur celui-ci ; cela ne bloque pas les visites.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Lignes par page (trafic)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choisissez 10, 20, 50, 100 ou 200 lignes de rapport par page. Cela modifie la pagination, pas la taille des lots de nettoyage.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Date de début (commandes)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluez les statistiques à partir de cette date. Le filtrage ne modifie pas la conservation et ne supprime aucune ligne.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Date de fin (commandes)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluez les statistiques jusqu’à cette date comprise. Utilisez une date non antérieure à Date de début.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Type (commandes)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Tous les types affiche tous les types de sources enregistrés. Choisir un type enregistré limite les statistiques à ce type.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domaine (commandes)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Tous les domaines affiche tous les domaines sources enregistrés. Choisir un domaine filtre le rapport sur celui-ci ; cela ne bloque pas les visites.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Lignes par page (commandes)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choisissez 10, 20, 50, 100 ou 200 lignes de rapport par page. Cela modifie la pagination, pas la taille des lots de nettoyage.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Date de début (journaux)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Incluez les statistiques à partir de cette date. Le filtrage ne modifie pas la conservation et ne supprime aucune ligne.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Date de fin (journaux)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Incluez les statistiques jusqu’à cette date comprise. Utilisez une date non antérieure à Date de début.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Lignes par page (journaux)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Choisissez 10, 20, 50, 100 ou 200 lignes de rapport par page. Cela modifie la pagination, pas la taille des lots de nettoyage.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Retrouvez le même onglet et le même nom de réglage que dans le formulaire de configuration. Chaque entrée explique son effet, la valeur à saisir et les choix disponibles. Modifiez les réglages d’une boutique, puis utilisez le bouton Enregistrer de la section concernée.",
+      "default": "Valeur par défaut",
+      "expected": "Que saisir / choisir",
+      "choices": "Choix disponibles",
+      "on": "Activé",
+      "off": "Désactivé",
+      "empty": "Vide",
+      "action": "Action ; aucune valeur enregistrée",
+      "dynamic": "Selon la boutique / la langue sélectionnée"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

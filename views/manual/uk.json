@@ -1,0 +1,320 @@
+{
+  "language": "uk",
+  "title": "Посібник",
+  "settings": "Налаштування",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Налаштування",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Налаштування",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Увімкнути очищення",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Увімкнення дозволяє ручне й заплановане видалення; вимкнення зупиняє обидва, зберігаючи конфігурацію. Ці таблиці статистики спільні для магазинів. Зробіть резервну копію перед увімкненням очищення.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Дні зберігання записів з’єднань",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Зберігайте батьківські записи з’єднань стільки днів. Пов’язані рядки сторінок/джерел видаляються першими; анонімні гості видаляються лише за відсутності зв’язку зі з’єднанням, кошиком чи клієнтом.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Дні зберігання connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Видаляйте старі записи джерел за їхньою власною датою, незалежно від зберігання батьківських з’єднань. Сім днів зберігає тиждень сирих даних джерел. Коротший строк назавжди скорочує історію джерел.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Розмір пакета",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Максимум основних записів з’єднань у пакеті. Почніть із 1000–5000; менші пакети скорочують блокування, але потребують більше запусків.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Максимум пакетів за запуск",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Максимум пакетів за одне виконання. Розмір пакета, помножений на це значення, оцінює верхню кількість оброблених батьківських з’єднань; кількість пов’язаних рядків може бути більшою.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Максимальний час одного виконання (секунди)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Часовий бюджет перевіряється між операціями SQL і не перериває виконуваний запит. Один запит може перевищити цю межу. Зменште її, якщо очищення сповільнює магазин.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Видалити осиротілі рядки статистики",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Увімкнення видаляє рядки сторінок/джерел, батьківське з’єднання яких більше не існує. Вимкнення залишає їх без змін. Це не видалення замовлень клієнтів.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Очистити ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Увімкнення очищає кеш блоку фасетного пошуку через TRUNCATE. Продукти, категорії та індекс цін не видаляються; пошуковий модуль має відновити кеш. Увімкніть лише для відомої проблеми кешу.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Агрегувати статистику джерел трафіку перед видаленням",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Увімкнено зберігає денні підсумки відвідувань, переглядів сторінок і пов’язаних замовлень під час очищення старих підключень. Вимкнено видаляє за правилами без нових підсумків. Збережені звіти доступні до завершення строку зберігання.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Дні зберігання агрегованої статистики",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Вкажіть від 30 до 36500 днів зберігання денних підсумків. Типово 730. Строки зберігання первинних підключень і джерел у PrestaShop не змінюються.",
+            "text_language": "uk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Операції",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Запустити очищення зараз",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Виконайте справжнє видалення зі збереженими налаштуваннями строків, пакетів і часу. Без резервної копії це незворотно, а не попередній перегляд. Переконайтеся, що очищення ввімкнене й строк зберігання правильний.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Оновити токен cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Анулюйте попередній приватний URL cron. Замініть його в планувальнику; ніколи не публікуйте новий URL.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Зберегти",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Зберегти застосовує поточну форму до вибраного магазину; сама зміна перемикача чи списку не зберігає дані. У GA4 збереження охоплює разом Вимірювання, Замовлення й Додатково; окремі форми банера зберігаються незалежно.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Перевірка оновлень",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Перевірте метадані останнього стабільного випуску GitHub. Код не завантажується й не встановлюється. Встановлена версія, остання версія й час перевірки UTC — різні значення; недоступність не означає актуальність. Установлюйте лише інсталяційний ZIP випуску з його SHA256.",
+            "text_language": "uk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Фільтри статистики",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Дата від (трафік)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включіть статистику від цієї дати. Фільтрація не змінює строки зберігання й не видаляє рядків.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Дата до (трафік)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включіть статистику до цієї дати включно. Дата має бути не ранішою за Дата від.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Тип (трафік)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Усі типи показує всі записані типи джерел. Вибраний записаний тип обмежує статистику цим типом джерела.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Домен (трафік)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Усі домени показує всі записані домени джерел. Вибраний домен фільтрує звіт за ним; відвідування не блокуються.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Рядків на сторінку (трафік)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Виберіть 10, 20, 50, 100 або 200 рядків звіту на сторінку. Змінюється пагінація, а не розмір пакета очищення.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Дата від (замовлення)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включіть статистику від цієї дати. Фільтрація не змінює строки зберігання й не видаляє рядків.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Дата до (замовлення)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включіть статистику до цієї дати включно. Дата має бути не ранішою за Дата від.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Тип (замовлення)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Усі типи показує всі записані типи джерел. Вибраний записаний тип обмежує статистику цим типом джерела.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Домен (замовлення)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Усі домени показує всі записані домени джерел. Вибраний домен фільтрує звіт за ним; відвідування не блокуються.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Рядків на сторінку (замовлення)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Виберіть 10, 20, 50, 100 або 200 рядків звіту на сторінку. Змінюється пагінація, а не розмір пакета очищення.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Дата від (журнали)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Включіть статистику від цієї дати. Фільтрація не змінює строки зберігання й не видаляє рядків.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Дата до (журнали)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Включіть статистику до цієї дати включно. Дата має бути не ранішою за Дата від.",
+            "text_language": "uk",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Рядків на сторінку (журнали)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Виберіть 10, 20, 50, 100 або 200 рядків звіту на сторінку. Змінюється пагінація, а не розмір пакета очищення.",
+            "text_language": "uk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Знайдіть ту саму вкладку й назву налаштування, що у формі конфігурації. Кожен запис пояснює дію, потрібне значення й доступні варіанти. Змініть налаштування одного магазину, а потім натисніть Зберегти в цьому розділі.",
+      "default": "Типове значення",
+      "expected": "Що ввести / вибрати",
+      "choices": "Доступні варіанти",
+      "on": "Увімкнено",
+      "off": "Вимкнено",
+      "empty": "Порожньо",
+      "action": "Дія; значення не зберігається",
+      "dynamic": "Залежить від магазину / вибраної мови"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

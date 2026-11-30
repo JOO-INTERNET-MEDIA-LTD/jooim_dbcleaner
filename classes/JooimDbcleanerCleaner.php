@@ -7,6 +7,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once dirname(__FILE__).'/JooimDbcleanerTools.php';
+require_once dirname(__FILE__).'/JooimDbcleanerStatistics.php';
 
 class JooimDbcleanerCleaner
 {
@@ -16,6 +17,7 @@ class JooimDbcleanerCleaner
     protected $maxRuntimeSeconds = 120;
     protected $mysqlLockName = '';
     protected $mysqlLockAcquired = false;
+    protected $statistics;
 
     public function __construct(Module $module)
     {
@@ -27,6 +29,7 @@ class JooimDbcleanerCleaner
     public function run($runType = 'cron')
     {
         $this->startedAt = microtime(true);
+        $this->statistics = null;
         $this->maxRuntimeSeconds = max(15, (int) Configuration::get('JOOIM_DBCLEANER_MAX_RUNTIME'));
 
         $result = array(
@@ -66,6 +69,10 @@ class JooimDbcleanerCleaner
             $sourceRetention = max(1, (int) Configuration::get('JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS'));
             $batchSize = max(100, min(100000, (int) Configuration::get('JOOIM_DBCLEANER_BATCH_SIZE')));
             $maxBatches = max(1, min(1000, (int) Configuration::get('JOOIM_DBCLEANER_MAX_BATCHES')));
+
+            if ((int) Configuration::get('JOOIM_DBCLEANER_AGGREGATE_STATS') === 1) {
+                $this->statistics = new JooimDbcleanerStatistics($this->db);
+            }
 
             // Clean connections_source by its own date_add. This is intentionally
             // independent of ps_connections and remains effective even when source
@@ -190,6 +197,15 @@ class JooimDbcleanerCleaner
 
         $deleted = 0;
         for ($batch = 0; $batch < $maxBatches && !$this->runtimeExceeded(); $batch++) {
+            if ($this->statistics) {
+                $affected = $this->deleteOldSourcesWithStatistics($retentionDays, $batchSize);
+                $deleted += $affected;
+                if ($affected < $batchSize) {
+                    break;
+                }
+                continue;
+            }
+
             // The core table has an index on date_add. A bounded DELETE ordered by
             // that column avoids scanning or materialising a huge ID list.
             $sql = 'DELETE FROM `'._DB_PREFIX_.'connections_source`
@@ -208,6 +224,29 @@ class JooimDbcleanerCleaner
         }
 
         return $deleted;
+    }
+
+    protected function deleteOldSourcesWithStatistics($retentionDays, $batchSize)
+    {
+        $rows = $this->db->executeS('SELECT id_connections_source FROM `'._DB_PREFIX_.'connections_source`
+            WHERE date_add < DATE_SUB(NOW(), INTERVAL '.(int) $retentionDays.' DAY)
+            ORDER BY date_add ASC, id_connections_source ASC LIMIT '.(int) $batchSize, true, false);
+        $ids = $this->extractIds($rows, 'id_connections_source');
+        if (!$ids || $this->runtimeExceeded()) {
+            return 0;
+        }
+
+        $deleted = 0;
+        $committed = $this->statistics->transactional(function () use ($ids, &$deleted) {
+            $this->statistics->preserveSources($ids);
+            if ($this->runtimeExceeded()) {
+                return false;
+            }
+            $this->executeDeleteByIds('connections_source', 'id_connections_source', $ids);
+            $deleted = (int) $this->db->Affected_Rows();
+            return true;
+        });
+        return $committed ? $deleted : 0;
     }
 
     protected function getOldConnectionIds($retentionDays, $batchSize)
@@ -246,19 +285,39 @@ class JooimDbcleanerCleaner
                 WHERE `id_connections` IN ('.implode(',', array_map('intval', $ids)).')', true, false);
             $guestIds = $this->extractIds($guestRows, 'id_guest');
 
-            if (JooimDbcleanerTools::tableExists('connections_page')) {
-                $totals['deleted_connections_page'] += $this->deleteChildren('connections_page', $ids, $batchSize);
+            $batchTotals = array('deleted_connections_page' => 0, 'deleted_connections_source' => 0, 'deleted_connections' => 0);
+            $delete = function () use ($ids, $batchSize, &$batchTotals) {
+                if ($this->statistics) {
+                    $this->statistics->archiveConnections($ids);
+                    if ($this->runtimeExceeded()) {
+                        return false;
+                    }
+                }
+                if (JooimDbcleanerTools::tableExists('connections_page')) {
+                    $batchTotals['deleted_connections_page'] = $this->deleteChildren('connections_page', $ids, $batchSize);
+                }
+                if (JooimDbcleanerTools::tableExists('connections_source')) {
+                    $batchTotals['deleted_connections_source'] = $this->deleteChildren('connections_source', $ids, $batchSize);
+                }
+                if ($this->runtimeExceeded()) {
+                    return false;
+                }
+                $this->executeDeleteByIds('connections', 'id_connections', $ids);
+                $batchTotals['deleted_connections'] = (int) $this->db->Affected_Rows();
+                if ($this->statistics && $batchTotals['deleted_connections'] !== count($ids)) {
+                    throw new RuntimeException('Connection rows changed during aggregation.');
+                }
+                return true;
+            };
+            $committed = $this->statistics ? $this->statistics->transactional($delete) : $delete();
+            if ($committed || !$this->statistics) {
+                foreach ($batchTotals as $key => $count) {
+                    $totals[$key] += $count;
+                }
             }
-
-            if (JooimDbcleanerTools::tableExists('connections_source')) {
-                $totals['deleted_connections_source'] += $this->deleteChildren('connections_source', $ids, $batchSize);
-            }
-
-            if ($this->runtimeExceeded()) {
+            if (!$committed) {
                 break;
             }
-            $this->executeDeleteByIds('connections', 'id_connections', $ids);
-            $totals['deleted_connections'] += $this->db->Affected_Rows();
             if (!$this->runtimeExceeded()) {
                 $totals['deleted_guests'] += $this->deleteOldGuests($guestIds, $batchSize);
             }
@@ -396,13 +455,14 @@ class JooimDbcleanerCleaner
 
     protected function purgeOldModuleData()
     {
-        $days = max(30, (int) Configuration::get('JOOIM_DBCLEANER_STATS_RETENTION_DAYS'));
+        $days = JooimDbcleanerTools::statisticsRetentionDays();
         $batchSize = max(100, min(100000, (int) Configuration::get('JOOIM_DBCLEANER_BATCH_SIZE')));
         $tables = array(
             'jooim_dbcleaner_log' => '`date_add` < DATE_SUB(NOW(), INTERVAL 365 DAY)',
             'jooim_dbcleaner_traffic_daily' => '`date_day` < DATE_SUB(CURDATE(), INTERVAL '.$days.' DAY)',
             'jooim_dbcleaner_order_source_daily' => '`date_day` < DATE_SUB(CURDATE(), INTERVAL '.$days.' DAY)',
             'jooim_dbcleaner_order_attribution' => '`date_add` < DATE_SUB(NOW(), INTERVAL '.$days.' DAY)',
+            'jooim_dbcleaner_pending_source' => '`date_day` < DATE_SUB(CURDATE(), INTERVAL '.$days.' DAY)',
         );
         foreach ($tables as $table => $where) {
             if ($this->runtimeExceeded()) {

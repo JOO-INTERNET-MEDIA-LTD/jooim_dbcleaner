@@ -1,0 +1,320 @@
+{
+  "language": "sv",
+  "title": "Handbok",
+  "settings": "Inställningar",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Inställningar",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Inställningar",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Aktivera rensning",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "På tillåter manuell och schemalagd radering; Av stoppar båda men behåller konfigurationen. Dessa statistiktabeller delas mellan butiker. Säkerhetskopiera innan rensning aktiveras.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Lagringsdagar för anslutningsposter",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Behåll överordnade anslutningsposter i så många dagar. Relaterade sid-/källrader raderas först; anonyma gäster tas bort endast när ingen anslutning, varukorg eller kundkoppling återstår.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Lagringsdagar för connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Radera gamla källposter efter deras eget datum, oberoende av överordnad anslutnings lagringstid. Sju dagar behåller en vecka med råa källdata. Kortare lagring minskar källhistoriken permanent.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Batchstorlek",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Högsta antal huvudsakliga anslutningsposter per sats. Börja med 1000–5000; mindre satser minskar låstiden men kräver fler körningar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximalt antal batchar per körning",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Högsta antal satser i en körning. Satsstorlek gånger detta värde uppskattar övre antalet behandlade överordnade anslutningar; antalet relaterade rader kan vara högre.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Längsta körtid per körning (sekunder)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Tidsbudget som kontrolleras mellan SQL-operationer, inte ett avbrott av en pågående fråga. En enskild fråga kan överskrida gränsen. Sänk den om rensning gör butiken långsam.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Radera föräldralösa statistikrader",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "På tar bort sid-/källrader vars överordnade anslutning inte längre finns. Av lämnar sådana rader orörda. Detta raderar inte kundbeställningar.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Rensa ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "På tömmer blockcachen för facetterad sökning med TRUNCATE. Produkter, kategorier och prisindex tas inte bort; sökmodulen måste bygga upp sin cache igen. Aktivera endast vid ett känt cacheproblem.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Aggregera trafikkällstatistik före radering",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "På sparar dagliga summor för besök, sidvisningar och tillhörande beställningar när gamla anslutningar rensas. Av raderar enligt reglerna utan nya summor. Sparade rapporter finns kvar tills lagringstiden löper ut.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Lagringsdagar för aggregerad statistik",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Ange 30 till 36500 dagar för att behålla dagliga sammanställningar. Standard är 730. Lagringstiden för råa anslutningar och källor i PrestaShop ändras inte.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Åtgärder",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Kör rensning nu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Utför faktisk radering med sparade inställningar för lagring, satser och körtid. Detta är oåterkalleligt utan säkerhetskopia, ingen förhandsvisning. Bekräfta att rensning är aktiverad och lagringstiden korrekt.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Generera ny cron-token",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Ogiltigförklara den tidigare privata cron-URL:en. Ersätt den i schemaläggaren; dela aldrig den nya adressen offentligt.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Spara",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spara tillämpar det aktuella formuläret på vald butik; enbart ändring av en omkopplare eller ett val sparar ingenting. I GA4 sparas Mätning, Beställningar och Avancerat tillsammans; bannerns separata formulär sparas oberoende.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uppdateringskontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollera metadata för den senaste stabila GitHub-versionen. Ingen kod hämtas eller installeras. Installerad version, senaste version och kontrolltid i UTC är olika värden; otillgänglig betyder inte aktuell. Installera endast versionens installations-ZIP med dess SHA256.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikfilter",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Datum från (trafik)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludera statistik från detta datum. Filtrering ändrar inte lagringstiden och raderar inga rader.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Datum till (trafik)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludera statistik till och med detta datum. Använd ett datum som inte är tidigare än Datum från.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Typ (trafik)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alla typer visar alla registrerade källtyper. En vald registrerad typ begränsar statistiken till den källtypen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domän (trafik)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alla domäner visar alla registrerade källdomäner. En vald domän filtrerar rapporten till den domänen; besök blockeras inte.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rader per sida (trafik)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Välj 10, 20, 50, 100 eller 200 rapportrader per sida. Detta ändrar sidindelningen, inte rensningens satsstorlek.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Datum från (beställningar)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludera statistik från detta datum. Filtrering ändrar inte lagringstiden och raderar inga rader.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Datum till (beställningar)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludera statistik till och med detta datum. Använd ett datum som inte är tidigare än Datum från.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Typ (beställningar)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alla typer visar alla registrerade källtyper. En vald registrerad typ begränsar statistiken till den källtypen.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domän (beställningar)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alla domäner visar alla registrerade källdomäner. En vald domän filtrerar rapporten till den domänen; besök blockeras inte.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rader per sida (beställningar)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Välj 10, 20, 50, 100 eller 200 rapportrader per sida. Detta ändrar sidindelningen, inte rensningens satsstorlek.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Datum från (loggar)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inkludera statistik från detta datum. Filtrering ändrar inte lagringstiden och raderar inga rader.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Datum till (loggar)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inkludera statistik till och med detta datum. Använd ett datum som inte är tidigare än Datum från.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rader per sida (loggar)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Välj 10, 20, 50, 100 eller 200 rapportrader per sida. Detta ändrar sidindelningen, inte rensningens satsstorlek.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Hitta samma flik och inställningsnamn som i konfigurationsformuläret. Varje post förklarar effekten, vad som ska anges och tillgängliga val. Ändra inställningarna för en butik och använd sedan avsnittets Spara-knapp.",
+      "default": "Standardvärde",
+      "expected": "Vad du ska ange / välja",
+      "choices": "Tillgängliga alternativ",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tomt",
+      "action": "Åtgärd; inget sparat värde",
+      "dynamic": "Beror på butiken / det valda språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

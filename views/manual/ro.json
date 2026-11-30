@@ -1,0 +1,320 @@
+{
+  "language": "ro",
+  "title": "Manual",
+  "settings": "Setări",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Setări",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Setări",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Activează curățarea",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Activat permite ștergerea manuală și programată; Dezactivat le oprește pe ambele păstrând configurația. Aceste tabele statistice sunt comune magazinelor. Faceți backup înainte de activarea curățării.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Zile de păstrare a înregistrărilor de conexiune",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Păstrați înregistrările părinte de conexiune acest număr de zile. Rândurile asociate de pagini și surse se șterg primele; oaspeții anonimi sunt eliminați numai când nu mai există legătură cu o conexiune, coș sau client.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Zile de păstrare pentru connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Ștergeți sursele vechi după propria dată, independent de păstrarea conexiunilor părinte. Șapte zile păstrează o săptămână de date brute despre surse. Păstrarea mai scurtă reduce permanent istoricul surselor.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Dimensiunea lotului",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Numărul maxim de conexiuni principale per lot. Începeți cu 1000–5000; loturile mai mici reduc durata blocării, dar necesită mai multe execuții.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Număr maxim de loturi pe rulare",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Numărul maxim de loturi într-o execuție. Dimensiunea lotului înmulțită cu această valoare estimează limita superioară a conexiunilor părinte procesate; numărul rândurilor asociate poate fi mai mare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Durata maximă per execuție (secunde)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Bugetul de timp se verifică între operații SQL, nu întrerupe o interogare în curs. O singură interogare poate depăși limita. Reduceți-o dacă curățarea încetinește magazinul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Ștergere rânduri statistice orfane",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Activat elimină rândurile de pagini și surse a căror conexiune părinte nu mai există. Dezactivat le lasă intacte. Nu este ștergere a comenzilor clienților.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Curăță ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Activat golește cache-ul blocurilor de căutare fațetată prin TRUNCATE. Nu elimină produse, categorii sau indexul prețurilor; modulul de căutare trebuie să-și reconstruiască cache-ul. Activați numai pentru o problemă cunoscută de cache.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agregă statisticile surselor de trafic înainte de ștergere",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Activat salvează totaluri zilnice pentru vizite, afișări de pagini și comenzi atribuibile la curățarea conexiunilor expirate. Dezactivat șterge conform regulilor fără totaluri noi. Rapoartele existente se păstrează până la expirare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Zile de păstrare pentru statistici agregate",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Introduceți între 30 și 36500 de zile pentru păstrarea rezumatelor zilnice. Valoarea implicită este 730. Perioada pentru conexiunile și sursele brute PrestaShop rămâne aceeași.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Rulează curățarea acum",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Executați ștergerea reală cu setările salvate de păstrare, loturi și durată. Este ireversibilă fără backup, nu previzualizare. Confirmați că este activată curățarea și păstrarea este corectă.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Regenerează tokenul cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalidați URL-ul cron privat anterior. Înlocuiți-l în planificator; nu distribuiți niciodată public noul URL.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvare aplică formularul curent magazinului selectat; simpla schimbare a unui comutator sau selector nu salvează. În GA4, salvarea acoperă împreună Măsurare, Comenzi și Avansat; formularele separate ale bannerului se salvează independent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtre statistice",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Data de început (trafic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Includeți statistici începând cu această dată. Filtrarea nu schimbă păstrarea și nu șterge rânduri.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Data de sfârșit (trafic)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Includeți statistici până la această dată inclusiv. Folosiți o dată nu mai veche decât Data de început.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tip (trafic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Toate tipurile afișează toate tipurile de surse înregistrate. Un tip înregistrat selectat limitează statisticile la acel tip.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domeniu (trafic)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Toate domeniile afișează toate domeniile sursă înregistrate. Un domeniu selectat filtrează raportul la el; nu blochează vizite.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rânduri pe pagină (trafic)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Alegeți 10, 20, 50, 100 sau 200 rânduri de raport pe pagină. Schimbă paginarea, nu dimensiunea lotului de curățare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Data de început (comenzi)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Includeți statistici începând cu această dată. Filtrarea nu schimbă păstrarea și nu șterge rânduri.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Data de sfârșit (comenzi)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Includeți statistici până la această dată inclusiv. Folosiți o dată nu mai veche decât Data de început.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tip (comenzi)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Toate tipurile afișează toate tipurile de surse înregistrate. Un tip înregistrat selectat limitează statisticile la acel tip.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domeniu (comenzi)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Toate domeniile afișează toate domeniile sursă înregistrate. Un domeniu selectat filtrează raportul la el; nu blochează vizite.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rânduri pe pagină (comenzi)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Alegeți 10, 20, 50, 100 sau 200 rânduri de raport pe pagină. Schimbă paginarea, nu dimensiunea lotului de curățare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Data de început (jurnale)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Includeți statistici începând cu această dată. Filtrarea nu schimbă păstrarea și nu șterge rânduri.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Data de sfârșit (jurnale)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Includeți statistici până la această dată inclusiv. Folosiți o dată nu mai veche decât Data de început.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rânduri pe pagină (jurnale)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Alegeți 10, 20, 50, 100 sau 200 rânduri de raport pe pagină. Schimbă paginarea, nu dimensiunea lotului de curățare.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

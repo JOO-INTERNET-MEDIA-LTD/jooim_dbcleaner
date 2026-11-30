@@ -1,0 +1,320 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Seaded",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Seaded",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Luba puhastus",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Sees lubab käsitsi ja ajastatud kustutamise; Väljas peatab mõlemad, säilitades seadistuse. Neid statistikatabeleid jagatakse poodide vahel. Enne puhastamise lubamist tehke varukoopia.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Ühenduskirjete säilituspäevad",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Säilitage ülemühenduste kirjeid nii mitu päeva. Seotud lehe-/allikaread kustutatakse esmalt; anonüümsed külalised eemaldatakse ainult siis, kui ühendust, ostukorvi ega kliendiseost ei jää.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "connections_source säilituspäevad",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Kustutage vanad allikakirjed nende enda kuupäeva järgi, sõltumata ülemühenduste säilitamisest. Seitse päeva säilitab ühe nädala toorallikaandmeid. Lühem säilitamine vähendab allikaajalugu püsivalt.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Paki suurus",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maksimaalne peamiste ühenduskirjete arv partiis. Alustage 1000–5000-st; väiksemad partiid vähendavad lukustusaega, kuid vajavad rohkem käivitusi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maksimaalne pakkide arv käivituse kohta",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maksimaalne partiide arv ühes käivituses. Partii suurus korrutatud selle väärtusega annab töödeldavate ülemühenduste hinnangulise ülempiiri; seotud ridade arv võib olla suurem.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maksimaalne käitusaeg käivituse kohta (sekundit)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Ajapiirang, mida kontrollitakse SQL-toimingute vahel, mitte töötava päringu katkestamine. Üks päring võib piiri ületada. Vähendage seda, kui puhastamine aeglustab poodi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Kustuta orvuks jäänud statistikaread",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Sees eemaldab lehe-/allikaread, mille ülemühendust enam pole. Väljas jätab need puutumata. See ei kustuta klienditellimusi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Tühjenda ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Sees tühjendab fassettotsingu plokivahemälu käsuga TRUNCATE. Tooteid, kategooriaid ega hinnaindeksit ei eemaldata; otsingumoodul peab vahemälu taastama. Lubage ainult teadaoleva vahemäluprobleemi korral.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Koonda liiklusallikate statistika enne kustutamist",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Sees salvestab aegunud ühenduste puhastamisel külastuste, lehevaatamiste ja omistatavate tellimuste päevakoondid. Väljas kustutab reeglite järgi uusi koondeid loomata. Olemasolevad aruanded säilivad tähtaja lõpuni.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Koondstatistika säilitamise päevad",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Sisestage päevakoondite säilitamiseks 30–36500 päeva. Vaikimisi 730. PrestaShopi algsete ühenduste ja allikate säilitusaeg ei muutu.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Käivita puhastus nüüd",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Käivitage tegelik kustutamine salvestatud säilitus-, partii- ja käitusajaseadetega. Ilma varukoopiata on see pöördumatu, mitte eelvaade. Kinnitage, et puhastamine on lubatud ja säilitusaeg õige.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Loo cron-token uuesti",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Muutke eelmine privaatne cron-URL kehtetuks. Asendage see ajastajas; ärge jagage uut URL-i kunagi avalikult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvesta rakendab praeguse vormi valitud poele; pelgalt lüliti või valiku muutmine ei salvesta. GA4 puhul salvestatakse Mõõtmine, Tellimused ja Täpsemalt koos; bänneri eraldi vormid salvestatakse sõltumatult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikafiltrid",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Alguskuupäev (liiklus)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Kaasake statistika sellest kuupäevast. Filtreerimine ei muuda säilitamist ega kustuta ridu.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Lõppkuupäev (liiklus)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Kaasake statistika selle kuupäevani, kaasa arvatud. Kasutage kuupäeva, mis pole varasem kui Alguskuupäev.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tüüp (liiklus)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Kõik tüübid näitab kõiki registreeritud allikatüüpe. Valitud registreeritud tüüp piirab statistika selle allikatüübiga.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domeen (liiklus)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Kõik domeenid näitab kõiki registreeritud allikadomeene. Valitud domeen filtreerib aruande sellele domeenile; külastusi ei blokeerita.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Ridu lehel (liiklus)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valige 10, 20, 50, 100 või 200 aruanderida lehel. See muudab lehekülgede jaotust, mitte puhastuspartii suurust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Alguskuupäev (tellimused)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Kaasake statistika sellest kuupäevast. Filtreerimine ei muuda säilitamist ega kustuta ridu.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Lõppkuupäev (tellimused)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Kaasake statistika selle kuupäevani, kaasa arvatud. Kasutage kuupäeva, mis pole varasem kui Alguskuupäev.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tüüp (tellimused)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Kõik tüübid näitab kõiki registreeritud allikatüüpe. Valitud registreeritud tüüp piirab statistika selle allikatüübiga.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domeen (tellimused)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Kõik domeenid näitab kõiki registreeritud allikadomeene. Valitud domeen filtreerib aruande sellele domeenile; külastusi ei blokeerita.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Ridu lehel (tellimused)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valige 10, 20, 50, 100 või 200 aruanderida lehel. See muudab lehekülgede jaotust, mitte puhastuspartii suurust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Alguskuupäev (logid)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Kaasake statistika sellest kuupäevast. Filtreerimine ei muuda säilitamist ega kustuta ridu.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Lõppkuupäev (logid)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Kaasake statistika selle kuupäevani, kaasa arvatud. Kasutage kuupäeva, mis pole varasem kui Alguskuupäev.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Ridu lehel (logid)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valige 10, 20, 50, 100 või 200 aruanderida lehel. See muudab lehekülgede jaotust, mitte puhastuspartii suurust.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

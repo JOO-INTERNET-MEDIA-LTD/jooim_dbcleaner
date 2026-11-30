@@ -1,0 +1,320 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavitve",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Omogoči čiščenje",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Vključeno omogoča ročno in načrtovano brisanje; Izključeno ustavi oboje in ohrani konfiguracijo. Te statistične tabele so skupne trgovinam. Pred vklopom čiščenja izdelajte varnostno kopijo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Dnevi hrambe zapisov povezav",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Nadrejene zapise povezav hranite toliko dni. Povezane vrstice strani in virov se izbrišejo najprej; anonimni gostje se odstranijo samo, ko ni več navezave na povezavo, košarico ali stranko.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Dnevi hrambe za connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Stare zapise virov brišite po njihovem datumu, neodvisno od hrambe nadrejenih povezav. Sedem dni ohrani teden surovih podatkov virov. Krajša hramba trajno zmanjša zgodovino virov.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Velikost paketa",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Največ glavnih zapisov povezav na paket. Začnite s 1000–5000; manjši paketi zmanjšajo trajanje zaklepanja, a potrebujejo več zagonov.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Največ paketov na zagon",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Največ paketov v enem izvajanju. Velikost paketa, pomnožena s to vrednostjo, oceni zgornje število obdelanih nadrejenih povezav; povezanih vrstic je lahko več.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Najdaljši čas izvajanja (sekunde)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Časovna omejitev se preverja med operacijami SQL in ne prekine poizvedbe, ki se izvaja. Ena poizvedba lahko preseže omejitev. Znižajte jo, če čiščenje upočasnjuje trgovino.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Izbriši osirotele statistične vrstice",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Vključeno odstrani vrstice strani in virov, katerih nadrejena povezava ne obstaja več. Izključeno jih pusti nedotaknjene. To ni brisanje naročil strank.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Počisti ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Vključeno izprazni predpomnilnik blokov fasetnega iskanja z uporabo TRUNCATE. Ne odstrani izdelkov, kategorij ali cenovnega indeksa; iskalni modul mora obnoviti predpomnilnik. Vklopite samo pri znani težavi s predpomnilnikom.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agregiraj statistiko virov prometa pred brisanjem",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Vklopljeno shrani dnevne seštevke obiskov, ogledov strani in pripisanih naročil pri čiščenju starih povezav. Izklopljeno briše po pravilih brez novih povzetkov. Obstoječa poročila ostanejo do izteka hrambe.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Dnevi hrambe agregiranih statistik",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Vnesite 30 do 36500 dni hrambe dnevnih povzetkov. Privzeto je 730. Rok hrambe izvirnih povezav in virov PrestaShop se ne spremeni.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Zaženi čiščenje zdaj",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Izvedite dejansko brisanje s shranjenimi nastavitvami hrambe, paketov in trajanja. Brez varnostne kopije je nepovratno, ni predogled. Potrdite, da je čiščenje vključeno in hramba pravilna.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Obnovi žeton cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Razveljavite prejšnji zasebni cron URL. Zamenjajte ga v razporejevalniku; novega URL-ja nikoli ne delite javno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Shrani",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Shrani uveljavi trenutni obrazec za izbrano trgovino; sama sprememba stikala ali izbire ne shrani. V GA4 shranjevanje skupaj zajema Merjenje, Naročila in Napredno; ločeni obrazci pasice se shranjujejo neodvisno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Preverjanje posodobitev",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Preverite metapodatke zadnje stabilne izdaje na GitHubu. Kode ne prenese ali namesti. Nameščena različica, zadnja različica in čas preverjanja UTC so različne vrednosti; nedostopno ne pomeni posodobljeno. Namestite samo namestitveni ZIP izdaje z njegovim SHA256.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtri statistike",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Začetni datum (promet)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Vključite statistiko od tega datuma. Filtriranje ne spreminja hrambe ali briše vrstic.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Končni datum (promet)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Vključite statistiko do vključno tega datuma. Uporabite datum, ki ni pred začetnim datumom.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Vrsta (promet)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Vse vrste prikaže vse zabeležene vrste virov. Izbrana zabeležena vrsta omeji statistiko nanjo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domena (promet)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Vse domene prikaže vse zabeležene domene virov. Izbrana domena filtrira poročilo nanjo; ne blokira obiskov.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Vrstice na stran (promet)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izberite 10, 20, 50, 100 ali 200 vrstic poročila na stran. To spremeni oštevilčenje strani, ne velikosti paketa čiščenja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Začetni datum (naročila)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Vključite statistiko od tega datuma. Filtriranje ne spreminja hrambe ali briše vrstic.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Končni datum (naročila)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Vključite statistiko do vključno tega datuma. Uporabite datum, ki ni pred začetnim datumom.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Vrsta (naročila)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Vse vrste prikaže vse zabeležene vrste virov. Izbrana zabeležena vrsta omeji statistiko nanjo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domena (naročila)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Vse domene prikaže vse zabeležene domene virov. Izbrana domena filtrira poročilo nanjo; ne blokira obiskov.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Vrstice na stran (naročila)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izberite 10, 20, 50, 100 ali 200 vrstic poročila na stran. To spremeni oštevilčenje strani, ne velikosti paketa čiščenja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Začetni datum (dnevniki)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Vključite statistiko od tega datuma. Filtriranje ne spreminja hrambe ali briše vrstic.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Končni datum (dnevniki)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Vključite statistiko do vključno tega datuma. Uporabite datum, ki ni pred začetnim datumom.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Vrstice na stran (dnevniki)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izberite 10, 20, 50, 100 ali 200 vrstic poročila na stran. To spremeni oštevilčenje strani, ne velikosti paketa čiščenja.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Poiščite isti zavihek in ime nastavitve kot v konfiguracijskem obrazcu. Vsak vnos razloži učinek, kaj vnesti in razpoložljive možnosti. Spremenite nastavitve ene trgovine, nato uporabite gumb Shrani v ustreznem razdelku.",
+      "default": "Privzeta vrednost",
+      "expected": "Kaj vnesti / izbrati",
+      "choices": "Razpoložljive možnosti",
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "empty": "Prazno",
+      "action": "Dejanje; brez shranjene vrednosti",
+      "dynamic": "Odvisno od trgovine / izbranega jezika"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

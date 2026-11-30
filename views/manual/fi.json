@@ -1,0 +1,320 @@
+{
+  "language": "fi",
+  "title": "Käyttöohje",
+  "settings": "Asetukset",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Asetukset",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Asetukset",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Ota puhdistus käyttöön",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Päällä sallii manuaalisen ja ajastetun poiston; Pois pysäyttää molemmat mutta säilyttää määritykset. Nämä tilastotaulut ovat yhteisiä kaupoille. Varmuuskopioi ennen puhdistuksen käyttöönottoa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Yhteystietueiden säilytyspäivät",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Säilytä ylätason yhteystietueet näin monta päivää. Liittyvät sivu-/lähderivit poistetaan ensin; anonyymit vieraat poistetaan vain, kun yhteys-, ostoskori- tai asiakaslinkkejä ei ole jäljellä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "connections_source-tietojen säilytyspäivät",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Poista vanhat lähdetietueet oman päivämääränsä mukaan riippumatta ylätason yhteyden säilytyksestä. Seitsemän päivää säilyttää viikon raakaa lähdedataa. Lyhyempi säilytys vähentää lähdehistoriaa pysyvästi.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Eräkoko",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Yhteyksien päätietueiden enimmäismäärä erässä. Aloita 1000–5000:sta; pienemmät erät lyhentävät lukitusaikaa mutta vaativat enemmän ajoja.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Enimmäiserät ajoa kohti",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Erien enimmäismäärä yhdessä suorituksessa. Eräkoko kerrottuna tällä arvolla arvioi käsiteltävien ylätason yhteyksien ylärajaa; liittyviä rivejä voi olla enemmän.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Suorituksen enimmäisaika (sekuntia)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Aikabudjetti tarkistetaan SQL-toimintojen välissä, eikä se keskeytä käynnissä olevaa kyselyä. Yksittäinen kysely voi ylittää rajan. Pienennä, jos puhdistus hidastaa kauppaa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Poista orvot tilastorivit",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Päällä poistaa sivu-/lähderivit, joiden ylätason yhteyttä ei enää ole. Pois jättää ne koskemattomiksi. Tämä ei poista asiakkaiden tilauksia.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Tyhjennä ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Päällä tyhjentää fasettihaun lohkovälimuistin TRUNCATE-komennolla. Tuotteita, luokkia tai hintaindeksiä ei poisteta; hakumoduulin on rakennettava välimuisti uudelleen. Ota käyttöön vain tunnetun välimuistiongelman vuoksi.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Koosta liikenteen lähdetilastot ennen poistoa",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Päällä tallentaa päiväkohtaiset käynti-, sivunäyttö- ja kohdistettavien tilausten määrät vanhentuneiden yhteyksien siivouksen yhteydessä. Pois poistaa tiedot sääntöjen mukaan ilman uusia yhteenvetoja. Nykyiset raportit säilyvät säilytysajan loppuun.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Koostetilastojen säilytyspäivät",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Anna päivittäisten yhteenvetojen säilytysajaksi 30–36500 päivää. Oletus on 730. PrestaShopin alkuperäisten yhteys- ja lähdetietojen säilytysaika ei muutu.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toiminnot",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Suorita puhdistus nyt",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Suorita oikea poisto tallennetuilla säilytys-, erä- ja aikamäärityksillä. Ilman varmuuskopiota tämä on peruuttamatonta, ei esikatselu. Varmista puhdistuksen olevan käytössä ja säilytysajan oikea.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Luo cron-tunnus uudelleen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Mitätöi edellinen yksityinen cron-URL. Korvaa se ajastimessa; älä koskaan jaa uutta URL-osoitetta julkisesti.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Tallenna",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Tallenna ottaa nykyisen lomakkeen käyttöön valitussa kaupassa; pelkkä kytkimen tai valinnan muuttaminen ei tallenna. GA4:ssä tallennus kattaa Mittauksen, Tilaukset ja Lisäasetukset yhdessä; bannerin erilliset lomakkeet tallennetaan erikseen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Päivitysten tarkistus",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Tarkista uusimman vakaan GitHub-julkaisun metatiedot. Tämä ei lataa eikä asenna koodia. Asennettu versio, uusin versio ja UTC-tarkistusaika ovat eri arvoja; tietojen puuttuminen ei tarkoita ajantasaisuutta. Asenna vain julkaisun asennus-ZIP ja sen SHA256.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Tilastosuodattimet",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Alkaen (liikenne)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Sisällytä tilastot tästä päivästä lähtien. Suodatus ei muuta säilytystä eikä poista rivejä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Asti (liikenne)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Sisällytä tilastot tähän päivään asti. Päivä ei saa olla aikaisempi kuin Alkaen-päivä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tyyppi (liikenne)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Kaikki tyypit näyttää kaikki tallennetut lähdetyypit. Valittu tallennettu tyyppi rajaa tilastot siihen lähdetyyppiin.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Verkkotunnus (liikenne)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Kaikki verkkotunnukset näyttää kaikki tallennetut lähdeverkkotunnukset. Valittu verkkotunnus rajaa raportin siihen; käyntejä ei estetä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rivejä sivulla (liikenne)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valitse 10, 20, 50, 100 tai 200 raporttiriviä sivulle. Tämä muuttaa sivutusta, ei puhdistuksen eräkokoa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Alkaen (tilaukset)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Sisällytä tilastot tästä päivästä lähtien. Suodatus ei muuta säilytystä eikä poista rivejä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Asti (tilaukset)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Sisällytä tilastot tähän päivään asti. Päivä ei saa olla aikaisempi kuin Alkaen-päivä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tyyppi (tilaukset)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Kaikki tyypit näyttää kaikki tallennetut lähdetyypit. Valittu tallennettu tyyppi rajaa tilastot siihen lähdetyyppiin.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Verkkotunnus (tilaukset)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Kaikki verkkotunnukset näyttää kaikki tallennetut lähdeverkkotunnukset. Valittu verkkotunnus rajaa raportin siihen; käyntejä ei estetä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rivejä sivulla (tilaukset)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valitse 10, 20, 50, 100 tai 200 raporttiriviä sivulle. Tämä muuttaa sivutusta, ei puhdistuksen eräkokoa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Alkaen (lokit)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Sisällytä tilastot tästä päivästä lähtien. Suodatus ei muuta säilytystä eikä poista rivejä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Asti (lokit)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Sisällytä tilastot tähän päivään asti. Päivä ei saa olla aikaisempi kuin Alkaen-päivä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rivejä sivulla (lokit)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Valitse 10, 20, 50, 100 tai 200 raporttiriviä sivulle. Tämä muuttaa sivutusta, ei puhdistuksen eräkokoa.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Etsi sama välilehti ja asetuksen nimi kuin määrityslomakkeessa. Kukin kohta selittää vaikutuksen, syötettävän arvon ja vaihtoehdot. Muuta yhden kaupan asetuksia ja paina sitten kyseisen osion Tallenna-painiketta.",
+      "default": "Oletusarvo",
+      "expected": "Mitä syöttää / valita",
+      "choices": "Käytettävissä olevat vaihtoehdot",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "empty": "Tyhjä",
+      "action": "Toiminto; arvoa ei tallenneta",
+      "dynamic": "Riippuu kaupasta / valitusta kielestä"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

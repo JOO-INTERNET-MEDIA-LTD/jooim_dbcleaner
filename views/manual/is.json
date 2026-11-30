@@ -1,0 +1,320 @@
+{
+  "language": "is",
+  "title": "Handbók",
+  "settings": "Stillingar",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Stillingar",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Stillingar",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Virkja hreinsun",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Kveikt leyfir handvirka og tímasetta eyðingu; Slökkt stöðvar bæði en heldur stillingum. Þessum tölfræðitöflum er deilt milli verslana. Taktu öryggisafrit áður en hreinsun er virkjuð.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Varðveisludagar tengifærslna",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Varðveittu yfirfærslur tenginga í þennan fjölda daga. Tengdum síðu- og upprunaröðum er eytt fyrst; nafnlausir gestir eru aðeins fjarlægðir þegar engin tenging við tengifærslu, körfu eða viðskiptavin er eftir.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Varðveisludagar fyrir connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Eyddu gömlum upprunafærslum eftir eigin dagsetningu, óháð varðveislu yfirtenginga. Sjö dagar varðveita eina viku af hráum upprunagögnum. Styttri varðveisla minnkar upprunasögu varanlega.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Lotustærð",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Hámarksfjöldi aðaltengifærslna í lotu. Byrjaðu á 1000–5000; minni lotur stytta læsingartíma en þurfa fleiri keyrslur.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Hámarksfjöldi lota í keyrslu",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Hámarksfjöldi lota í einni keyrslu. Lotustærð margfölduð með þessu gildi áætlar efri fjölda yfirtenginga sem unnið er úr; tengdar raðir geta verið fleiri.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Hámarkskeyrslutími í hverri keyrslu (sekúndur)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Tímamörk eru athuguð milli SQL-aðgerða, ekki með stöðvun fyrirspurnar í keyrslu. Ein fyrirspurn getur farið yfir mörkin. Lækkaðu þau ef hreinsun hægir á versluninni.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Eyða munaðarlausum tölfræðiröðum",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Kveikt fjarlægir síðu- og upprunaraðir sem hafa ekki lengur yfirtengingu. Slökkt lætur þær ósnertar. Þetta er ekki eyðing viðskiptavinapantana.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Tæma ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Kveikt tæmir skyndiminni eininga fyrir flokkunarleit með TRUNCATE. Það fjarlægir ekki vörur, flokka eða verðvísitölu; leitareiningin verður að endurbyggja skyndiminnið. Virkjaðu aðeins vegna þekkts skyndiminnisvandamáls.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Vista samantekt um umferð fyrir eyðingu",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Kveikt vistar daglegar tölur um heimsóknir, síðuflettingar og tengjanlegar pantanir þegar útrunnar tengingar eru hreinsaðar. Slökkt eyðir samkvæmt reglum án nýrra samantekta. Fyrri skýrslur haldast til loka varðveislutímans.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Varðveisludagar samantekinnar tölfræði",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Sláðu inn 30 til 36500 daga til að varðveita daglegar samantektir. Sjálfgefið er 730. Varðveislutími upprunalegra tenginga og upprunagagna í PrestaShop breytist ekki.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Aðgerðir",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Keyra hreinsun núna",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Keyrðu raunverulega eyðingu með vistuðum varðveislu-, lotu- og tímastillingum. Þetta er óafturkræft án öryggisafrits, ekki forskoðun. Staðfestu að hreinsun sé virk og varðveisla rétt.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Endurmynda cron-tákn",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Ógiltu fyrra einkacron-URL. Skiptu því út í verkáætluninni; deildu nýju URL aldrei opinberlega.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Vista",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Vista beitir núverandi eyðublaði á valda verslun; breyting á rofa eða vali ein og sér vistar ekki. Í GA4 nær vistun saman yfir Mælingar, Pantanir og Ítarlegt; aðskilin eyðublöð borðans eru vistuð sjálfstætt.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Athuga uppfærslur",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Athugaðu lýsigögn nýjustu stöðugu GitHub-útgáfunnar. Þetta sækir ekki eða setur upp kóða. Uppsett útgáfa, nýjasta útgáfa og UTC-tími athugunar eru ólík gildi; ótiltækt merkir ekki uppfært. Settu aðeins upp uppsetningar-ZIP útgáfunnar með tilheyrandi SHA256.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Tölfræðisíur",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Upphafsdagur (umferð)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Taktu tölfræði með frá þessum degi. Síun breytir ekki varðveislu eða eyðir röðum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Lokadagur (umferð)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Taktu tölfræði með til og með þessum degi. Notaðu dag sem er ekki fyrr en upphafsdagur.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Gerð (umferð)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Allar gerðir sýnir allar skráðar upprunagerðir. Valin skráð gerð takmarkar tölfræði við hana.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Lén (umferð)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Öll lén sýnir öll skráð upprunalén. Valið lén síar skýrsluna við það; það lokar ekki heimsóknum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Raðir á síðu (umferð)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Veldu 10, 20, 50, 100 eða 200 skýrsluraðir á síðu. Þetta breytir síðuskiptingu, ekki lotustærð hreinsunar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Upphafsdagur (pantanir)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Taktu tölfræði með frá þessum degi. Síun breytir ekki varðveislu eða eyðir röðum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Lokadagur (pantanir)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Taktu tölfræði með til og með þessum degi. Notaðu dag sem er ekki fyrr en upphafsdagur.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Gerð (pantanir)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Allar gerðir sýnir allar skráðar upprunagerðir. Valin skráð gerð takmarkar tölfræði við hana.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Lén (pantanir)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Öll lén sýnir öll skráð upprunalén. Valið lén síar skýrsluna við það; það lokar ekki heimsóknum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Raðir á síðu (pantanir)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Veldu 10, 20, 50, 100 eða 200 skýrsluraðir á síðu. Þetta breytir síðuskiptingu, ekki lotustærð hreinsunar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Upphafsdagur (skrár)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Taktu tölfræði með frá þessum degi. Síun breytir ekki varðveislu eða eyðir röðum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Lokadagur (skrár)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Taktu tölfræði með til og með þessum degi. Notaðu dag sem er ekki fyrr en upphafsdagur.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Raðir á síðu (skrár)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Veldu 10, 20, 50, 100 eða 200 skýrsluraðir á síðu. Þetta breytir síðuskiptingu, ekki lotustærð hreinsunar.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finndu sama flipa og heiti stillingar og í uppsetningareyðublaðinu. Hver færsla útskýrir áhrif, hvað skal slá inn og tiltæka valkosti. Breyttu stillingum einnar verslunar og notaðu síðan Vista-hnapp þess hluta.",
+      "default": "Sjálfgefið",
+      "expected": "Hvað á að slá inn / velja",
+      "choices": "Valkostir",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "empty": "Tómt",
+      "action": "Aðgerð; ekkert vistað gildi",
+      "dynamic": "Fer eftir verslun / völdu tungumáli"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

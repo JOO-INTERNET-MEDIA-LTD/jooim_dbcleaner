@@ -1,0 +1,320 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nustatymai",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nustatymai",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Įjungti valymą",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Įjungta leidžia rankinį ir suplanuotą trynimą; Išjungta sustabdo abu ir išlaiko konfigūraciją. Šios statistikos lentelės bendros parduotuvėms. Prieš įjungdami valymą sukurkite atsarginę kopiją.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Ryšių įrašų saugojimo dienos",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Tiek dienų saugokite pirminius ryšių įrašus. Susijusios puslapių ir šaltinių eilutės ištrinamos pirmos; anoniminiai svečiai šalinami tik nelikus ryšio su prisijungimu, krepšeliu ar klientu.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "connections_source saugojimo dienos",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Senas šaltinių eilutes trinkite pagal jų pačių datą, nepriklausomai nuo pirminių ryšių saugojimo. Septynios dienos palieka savaitę neapdorotų šaltinių duomenų. Trumpesnis saugojimas negrįžtamai mažina šaltinių istoriją.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Paki suurus",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Didžiausias pagrindinių ryšių įrašų skaičius pakete. Pradėkite nuo 1000–5000; mažesni paketai trumpina užrakinimą, bet reikia daugiau vykdymų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maksimaalne pakkide arv käivituse kohta",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Didžiausias paketų skaičius vienam vykdymui. Paketo dydis, padaugintas iš šios reikšmės, apytiksliai rodo didžiausią apdorotų pirminių ryšių skaičių; susijusių eilučių gali būti daugiau.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Didžiausia vykdymo trukmė (sekundės)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Laiko biudžetas tikrinamas tarp SQL operacijų, nepertraukiant vykdomos užklausos. Viena užklausa gali viršyti ribą. Sumažinkite ją, jei valymas lėtina parduotuvę.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Ištrinti našlaites statistikos eilutes",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Įjungta pašalina puslapių ir šaltinių eilutes, kurių pirminio ryšio nebėra. Išjungta jų neliečia. Tai nėra klientų užsakymų trynimas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Tühjenda ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Įjungta išvalo briaunotosios paieškos blokų podėlį naudodama TRUNCATE. Nepašalina produktų, kategorijų ar kainų indekso; paieškos modulis turi atkurti podėlį. Įjunkite tik žinomai podėlio problemai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Koonda liiklusallikate statistika enne kustutamist",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Įjungta saugo dienos apsilankymų, puslapių peržiūrų ir priskiriamų užsakymų sumas valant senus prisijungimus. Išjungta trina pagal taisykles be naujų suvestinių. Esamos ataskaitos laikomos iki termino pabaigos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Koondstatistika säilitamise päevad",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Įveskite nuo 30 iki 36500 dienų dienos suvestinėms saugoti. Numatytoji vertė 730. Pirminių PrestaShop prisijungimų ir šaltinių saugojimo laikas nesikeičia.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Käivita puhastus nüüd",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Vykdykite tikrą trynimą su išsaugotais saugojimo, paketų ir trukmės nustatymais. Be atsarginės kopijos tai negrįžtama, ne peržiūra. Patvirtinkite, kad valymas įjungtas ir saugojimas teisingas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Atnaujinti cron prieigos raktą",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Panaikinkite ankstesnio privataus cron URL galiojimą. Pakeiskite jį planuoklyje; niekada neviešinkite naujo URL.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Išsaugoti pritaiko dabartinę formą pasirinktai parduotuvei; vien jungiklio ar pasirinkimo pakeitimas neišsaugo. GA4 išsaugojimas kartu apima Matavimą, Užsakymus ir Išplėstinius nustatymus; atskiros juostos formos išsaugomos nepriklausomai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Naujinimų patikra",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikos filtrai",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Pradžios data (srautas)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Įtraukite statistiką nuo šios datos. Filtravimas nekeičia saugojimo ir netrina eilučių.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Pabaigos data (srautas)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Įtraukite statistiką iki šios datos imtinai. Naudokite datą ne ankstesnę už pradžios datą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tipas (srautas)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Visi tipai rodo visus įrašytus šaltinių tipus. Pasirinktas įrašytas tipas apriboja statistiką tuo tipu.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domenas (srautas)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Visi domenai rodo visus įrašytus šaltinių domenus. Pasirinktas domenas filtruoja ataskaitą juo; neblokuoja apsilankymų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Eilutės puslapyje (srautas)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Pasirinkite 10, 20, 50, 100 ar 200 ataskaitos eilučių puslapyje. Tai keičia puslapiavimą, ne valymo paketo dydį.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Pradžios data (užsakymai)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Įtraukite statistiką nuo šios datos. Filtravimas nekeičia saugojimo ir netrina eilučių.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Pabaigos data (užsakymai)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Įtraukite statistiką iki šios datos imtinai. Naudokite datą ne ankstesnę už pradžios datą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tipas (užsakymai)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Visi tipai rodo visus įrašytus šaltinių tipus. Pasirinktas įrašytas tipas apriboja statistiką tuo tipu.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domenas (užsakymai)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Visi domenai rodo visus įrašytus šaltinių domenus. Pasirinktas domenas filtruoja ataskaitą juo; neblokuoja apsilankymų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Eilutės puslapyje (užsakymai)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Pasirinkite 10, 20, 50, 100 ar 200 ataskaitos eilučių puslapyje. Tai keičia puslapiavimą, ne valymo paketo dydį.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Pradžios data (žurnalai)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Įtraukite statistiką nuo šios datos. Filtravimas nekeičia saugojimo ir netrina eilučių.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Pabaigos data (žurnalai)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Įtraukite statistiką iki šios datos imtinai. Naudokite datą ne ankstesnę už pradžios datą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Eilutės puslapyje (žurnalai)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Pasirinkite 10, 20, 50, 100 ar 200 ataskaitos eilučių puslapyje. Tai keičia puslapiavimą, ne valymo paketo dydį.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

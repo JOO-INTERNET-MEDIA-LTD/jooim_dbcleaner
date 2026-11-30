@@ -1,0 +1,320 @@
+{
+  "language": "pl",
+  "title": "Instrukcja",
+  "settings": "Ustawienia",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Ustawienia",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Ustawienia",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Włącz czyszczenie",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Włączenie zezwala na ręczne i zaplanowane usuwanie; wyłączenie zatrzymuje oba, zachowując konfigurację. Te tabele statystyk są wspólne dla sklepów. Przed włączeniem czyszczenia wykonaj kopię zapasową.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Dni przechowywania rekordów połączeń",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Zachowuj nadrzędne rekordy połączeń przez tyle dni. Powiązane wiersze stron i źródeł są usuwane najpierw; anonimowi goście są usuwani dopiero, gdy nie pozostaje powiązanie z połączeniem, koszykiem ani klientem.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Dni przechowywania connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Usuwaj stare rekordy źródeł według ich własnej daty, niezależnie od przechowywania nadrzędnych połączeń. Siedem dni zachowuje tydzień surowych danych źródeł. Krótszy okres trwale ogranicza historię źródeł.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Rozmiar partii",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maksymalna liczba głównych rekordów połączeń na partię. Zacznij od 1000–5000; mniejsze partie skracają blokady, ale wymagają więcej uruchomień.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maksymalna liczba partii na uruchomienie",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maksymalna liczba partii w jednym wykonaniu. Rozmiar partii pomnożony przez tę wartość szacuje górną liczbę przetwarzanych nadrzędnych połączeń; liczba powiązanych wierszy może być większa.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maksymalny czas wykonania (sekundy)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Limit czasu sprawdzany między operacjami SQL, a nie przerwanie wykonywanego zapytania. Pojedyncze zapytanie może przekroczyć limit. Zmniejsz go, jeśli czyszczenie spowalnia sklep.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Usuń osierocone wiersze statystyk",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Włączenie usuwa wiersze stron i źródeł, których nadrzędne połączenie już nie istnieje. Wyłączenie pozostawia je bez zmian. Nie jest to usuwanie zamówień klientów.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Wyczyść ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Włączenie opróżnia pamięć podręczną bloku wyszukiwania fasetowego przez TRUNCATE. Nie usuwa produktów, kategorii ani indeksu cen; moduł wyszukiwania musi odbudować pamięć. Włączaj tylko przy znanym problemie z pamięcią podręczną.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agreguj statystyki źródeł ruchu przed usunięciem",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Włączenie zapisuje dzienne sumy wizyt, odsłon i przypisanych zamówień podczas czyszczenia starych połączeń. Wyłączenie usuwa dane według reguł bez nowych podsumowań. Raporty pozostają do końca okresu przechowywania.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Dni przechowywania statystyk zagregowanych",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Wpisz od 30 do 36500 dni przechowywania dziennych podsumowań. Domyślnie 730. Okres przechowywania surowych połączeń i źródeł PrestaShop pozostaje bez zmian.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacje",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Uruchom czyszczenie teraz",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Uruchom rzeczywiste usuwanie z zapisanymi ustawieniami przechowywania, partii i czasu. Bez kopii zapasowej jest nieodwracalne; to nie podgląd. Potwierdź włączenie czyszczenia i poprawny okres przechowywania.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Wygeneruj ponownie token cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Unieważnij poprzedni prywatny URL cron. Zastąp go w harmonogramie; nigdy nie udostępniaj nowego adresu publicznie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Zapisz",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Zapisz stosuje bieżący formularz do wybranego sklepu; sama zmiana przełącznika lub listy nie zapisuje danych. W GA4 zapis obejmuje razem Pomiar, Zamówienia i Zaawansowane; oddzielne formularze banera zapisuje się niezależnie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sprawdzanie aktualizacji",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Sprawdź metadane najnowszego stabilnego wydania GitHub. Nie pobiera ani nie instaluje kodu. Wersja zainstalowana, najnowsza wersja i czas sprawdzenia UTC to różne wartości; niedostępność nie oznacza aktualności. Instaluj wyłącznie instalacyjny plik ZIP wydania z jego SHA256.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtry statystyk",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Data od (ruch)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Uwzględnij statystyki od tej daty. Filtrowanie nie zmienia przechowywania ani nie usuwa wierszy.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Data do (ruch)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Uwzględnij statystyki do tej daty włącznie. Użyj daty nie wcześniejszej niż Data od.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Typ (ruch)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Wszystkie typy pokazuje wszystkie zapisane typy źródeł. Wybrany zapisany typ ogranicza statystyki do tego typu.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domena (ruch)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Wszystkie domeny pokazuje wszystkie zapisane domeny źródeł. Wybrana domena filtruje raport do tej domeny; nie blokuje wizyt.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Wiersze na stronę (ruch)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wybierz 10, 20, 50, 100 lub 200 wierszy raportu na stronę. Zmienia to stronicowanie, a nie rozmiar partii czyszczenia.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Data od (zamówienia)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Uwzględnij statystyki od tej daty. Filtrowanie nie zmienia przechowywania ani nie usuwa wierszy.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Data do (zamówienia)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Uwzględnij statystyki do tej daty włącznie. Użyj daty nie wcześniejszej niż Data od.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Typ (zamówienia)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Wszystkie typy pokazuje wszystkie zapisane typy źródeł. Wybrany zapisany typ ogranicza statystyki do tego typu.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domena (zamówienia)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Wszystkie domeny pokazuje wszystkie zapisane domeny źródeł. Wybrana domena filtruje raport do tej domeny; nie blokuje wizyt.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Wiersze na stronę (zamówienia)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wybierz 10, 20, 50, 100 lub 200 wierszy raportu na stronę. Zmienia to stronicowanie, a nie rozmiar partii czyszczenia.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Data od (dzienniki)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Uwzględnij statystyki od tej daty. Filtrowanie nie zmienia przechowywania ani nie usuwa wierszy.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Data do (dzienniki)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Uwzględnij statystyki do tej daty włącznie. Użyj daty nie wcześniejszej niż Data od.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Wiersze na stronę (dzienniki)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wybierz 10, 20, 50, 100 lub 200 wierszy raportu na stronę. Zmienia to stronicowanie, a nie rozmiar partii czyszczenia.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Znajdź tę samą kartę i nazwę ustawienia co w formularzu konfiguracji. Każdy wpis wyjaśnia działanie, wymaganą wartość i dostępne opcje. Zmień ustawienia jednego sklepu, a następnie użyj przycisku Zapisz w danej sekcji.",
+      "default": "Wartość domyślna",
+      "expected": "Co wpisać / wybrać",
+      "choices": "Dostępne opcje",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "empty": "Puste",
+      "action": "Działanie; bez zapisywanej wartości",
+      "dynamic": "Zależnie od sklepu / wybranego języka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

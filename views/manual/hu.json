@@ -1,0 +1,320 @@
+{
+  "language": "hu",
+  "title": "Kézikönyv",
+  "settings": "Beállítások",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Beállítások",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Beállítások",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Tisztítás engedélyezése",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "A Be engedélyezi a kézi és ütemezett törlést; a Ki mindkettőt leállítja, megőrizve a konfigurációt. Ezek a statisztikai táblák közösek az üzletek között. Tisztítás előtt készítsen biztonsági másolatot.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Kapcsolatrekordok megőrzési napjai",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Ennyi napig őrizze meg a szülőkapcsolatok rekordjait. A kapcsolódó oldal-/forrássorok törlődnek először; a névtelen vendégek csak akkor törlődnek, ha nincs megmaradt kapcsolat-, kosár- vagy ügyfélhivatkozás.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "connections_source megőrzési napjai",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "A régi forrásrekordokat saját dátumuk szerint törölje, a szülőkapcsolat megőrzésétől függetlenül. Hét nap egy hét nyers forrásadatot tart meg. A rövidebb megőrzés véglegesen csökkenti a forrástörténetet.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Kötegméret",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Fő kapcsolatrekordok legnagyobb száma kötegenként. Kezdjen 1000–5000-rel; a kisebb köteg csökkenti a zárolás idejét, de több futást igényel.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximális kötegek futásonként",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Kötegek legnagyobb száma egy végrehajtásban. A kötegméret és ezen érték szorzata becsüli a feldolgozott szülőkapcsolatok felső számát; a kapcsolódó sorok száma nagyobb lehet.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Legnagyobb futásidő végrehajtásonként (másodperc)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Az időkeret SQL-műveletek között ellenőrződik, nem szakít meg futó lekérdezést. Egyetlen lekérdezés is túllépheti. Csökkentse, ha a tisztítás lassítja az üzletet.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Árva statisztikai sorok törlése",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "A Be eltávolítja azokat az oldal-/forrássorokat, amelyek szülőkapcsolata már nem létezik. A Ki érintetlenül hagyja őket. Ez nem ügyfélrendelések törlése.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "ps_layered_filter_block ürítése",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "A Be TRUNCATE-tal kiüríti a szűrős keresési blokk gyorsítótárát. Nem távolít el termékeket, kategóriákat vagy árindexet; a keresőmodulnak újra kell építenie a gyorsítótárat. Csak ismert gyorsítótárhiba esetén engedélyezze.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Forgalmi forrás statisztikák összesítése törlés előtt",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Bekapcsolva a lejárt kapcsolatok takarításakor menti a látogatások, oldalmegtekintések és hozzárendelhető rendelések napi összesítéseit. Kikapcsolva a szabályok szerint töröl új összesítés nélkül. A meglévő jelentések a megőrzési idő végéig megmaradnak.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Összesített statisztikák megőrzési napjai",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Adjon meg 30–36500 napot a napi összesítések megőrzésére. Az alapérték 730. A PrestaShop eredeti kapcsolat- és forrásadatainak megőrzési ideje nem változik.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Műveletek",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Tisztítás futtatása most",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Futtasson tényleges törlést a mentett megőrzési, köteg- és futásidő-beállításokkal. Biztonsági másolat nélkül visszafordíthatatlan, nem előnézet. Ellenőrizze, hogy a tisztítás engedélyezett és a megőrzési idő helyes.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Cron token újragenerálása",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Érvénytelenítse a korábbi privát cron URL-t. Cserélje le az ütemezőben; az újat soha ne ossza meg nyilvánosan.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Mentés",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "A Mentés az aktuális űrlapot alkalmazza a kiválasztott üzletre; egy kapcsoló vagy lista módosítása önmagában nem ment. A GA4-ben a Mérés, Rendelések és Speciális együtt mentődik; a szalag külön űrlapjai egymástól függetlenül mentődnek.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Frissítések ellenőrzése",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Ellenőrizze a legújabb stabil GitHub-kiadás metaadatait. Nem tölt le és nem telepít kódot. A telepített verzió, a legújabb verzió és az ellenőrzés UTC-időpontja külön értékek; az elérhetetlenség nem jelent naprakészséget. Csak a kiadás telepítési ZIP-jét telepítse a hozzá tartozó SHA256-tal.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statisztikai szűrők",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Kezdődátum (forgalom)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Ettől a dátumtól vegye figyelembe a statisztikákat. A szűrés nem változtatja a megőrzést és nem töröl sorokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Záródátum (forgalom)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Eddig a dátumig bezárólag vegye figyelembe a statisztikákat. Ne legyen korábbi a kezdődátumnál.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Típus (forgalom)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Az Összes típus minden rögzített forrástípust mutat. Egy rögzített típus kiválasztása arra korlátozza a statisztikát.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Tartomány (forgalom)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Az Összes tartomány minden rögzített forrástartományt mutat. Egy kiválasztott tartomány arra szűri a jelentést; a látogatásokat nem blokkolja.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Sorok oldalanként (forgalom)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Válasszon 10, 20, 50, 100 vagy 200 jelentéssort oldalanként. Ez a lapozást módosítja, nem a tisztítás kötegméretét.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Kezdődátum (rendelések)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Ettől a dátumtól vegye figyelembe a statisztikákat. A szűrés nem változtatja a megőrzést és nem töröl sorokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Záródátum (rendelések)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Eddig a dátumig bezárólag vegye figyelembe a statisztikákat. Ne legyen korábbi a kezdődátumnál.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Típus (rendelések)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Az Összes típus minden rögzített forrástípust mutat. Egy rögzített típus kiválasztása arra korlátozza a statisztikát.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Tartomány (rendelések)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Az Összes tartomány minden rögzített forrástartományt mutat. Egy kiválasztott tartomány arra szűri a jelentést; a látogatásokat nem blokkolja.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Sorok oldalanként (rendelések)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Válasszon 10, 20, 50, 100 vagy 200 jelentéssort oldalanként. Ez a lapozást módosítja, nem a tisztítás kötegméretét.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Kezdődátum (naplók)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Ettől a dátumtól vegye figyelembe a statisztikákat. A szűrés nem változtatja a megőrzést és nem töröl sorokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Záródátum (naplók)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Eddig a dátumig bezárólag vegye figyelembe a statisztikákat. Ne legyen korábbi a kezdődátumnál.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Sorok oldalanként (naplók)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Válasszon 10, 20, 50, 100 vagy 200 jelentéssort oldalanként. Ez a lapozást módosítja, nem a tisztítás kötegméretét.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Keresse meg a konfigurációs űrlappal azonos lapot és beállításnevet. Minden bejegyzés ismerteti a hatást, a megadandó értéket és a lehetőségeket. Egy üzlet beállításait módosítsa, majd használja az adott rész Mentés gombját.",
+      "default": "Alapértelmezett érték",
+      "expected": "Mit kell megadni / kiválasztani",
+      "choices": "Elérhető lehetőségek",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "empty": "Üres",
+      "action": "Művelet; nincs mentett érték",
+      "dynamic": "Az áruháztól / a kiválasztott nyelvtől függ"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "language": "nl",
+  "title": "Handleiding",
+  "settings": "Instellingen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Instellingen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Instellingen",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Opschoning inschakelen",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Aan staat handmatige en geplande verwijdering toe; Uit stopt beide en behoudt de configuratie. Deze statistiektabellen worden tussen winkels gedeeld. Maak een back-up voordat u opschoning inschakelt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Bewaardagen voor verbindingsrecords",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Bewaar bovenliggende verbindingsrecords zoveel dagen. Gerelateerde pagina-/bronrijen worden eerst verwijderd; anonieme gasten worden alleen verwijderd wanneer geen verbinding, winkelwagen of klantkoppeling overblijft.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Bewaardagen voor connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Verwijder oude bronrecords op hun eigen datum, onafhankelijk van de bewaartermijn van bovenliggende verbindingen. Zeven dagen bewaart één week ruwe brongegevens. Korter bewaren vermindert de bronhistorie permanent.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Batchgrootte",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maximaal aantal primaire verbindingsrecords per batch. Begin met 1000–5000; kleinere batches verkorten vergrendelingen maar vereisen meer uitvoeringen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximale batches per run",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maximaal aantal batches in één uitvoering. Batchgrootte maal deze waarde schat de bovengrens van verwerkte bovenliggende verbindingen; aantallen gerelateerde rijen kunnen hoger zijn.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maximale looptijd per uitvoering (seconden)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Tijdbudget dat tussen SQL-bewerkingen wordt gecontroleerd, geen onderbreking van een lopende query. Eén query kan deze grens overschrijden. Verlaag dit als opschonen de winkel vertraagt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Verweesde statistiekrijen verwijderen",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Aan verwijdert pagina-/bronrijen waarvan de bovenliggende verbinding niet meer bestaat. Uit laat zulke rijen ongemoeid. Dit verwijdert geen klantbestellingen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "ps_layered_filter_block leegmaken",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Aan leegt de blokcache van gefacetteerd zoeken met TRUNCATE. Producten, categorieën en de prijsindex worden niet verwijderd; de zoekmodule moet zijn cache opnieuw opbouwen. Schakel alleen in voor een bekend cacheprobleem.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Statistieken van verkeersbronnen aggregeren vóór verwijdering",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Aan bewaart dagtotalen van bezoeken, paginaweergaven en toewijsbare bestellingen bij het opruimen van verlopen verbindingen. Uit verwijdert volgens de regels zonder nieuwe totalen. Bestaande rapporten blijven tot hun bewaartermijn verloopt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Bewaartermijn geaggregeerde statistieken in dagen",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Voer 30 tot 36500 dagen in voor het bewaren van dagtotalen. Standaard is 730. De bewaartermijn van ruwe verbindingen en bronnen in PrestaShop verandert niet.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Opschoning nu uitvoeren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Voer daadwerkelijke verwijdering uit met de opgeslagen instellingen voor bewaartermijn, batches en looptijd. Dit is zonder back-up onomkeerbaar, geen voorbeeld. Controleer dat opschonen is ingeschakeld en de bewaartermijn klopt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Cron-token opnieuw genereren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Maak de vorige privé-cron-URL ongeldig. Vervang deze in uw planner; deel de nieuwe URL nooit openbaar.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan past het huidige formulier toe op de geselecteerde winkel; alleen een schakelaar of selectie wijzigen slaat niets op. In GA4 omvat opslaan Meting, Bestellingen en Geavanceerd samen; de afzonderlijke bannerformulieren worden onafhankelijk opgeslagen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Updatecontrole",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistiekfilters",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Datum vanaf (verkeer)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Neem statistieken vanaf deze datum op. Filteren verandert de bewaartermijn niet en verwijdert geen rijen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Datum tot (verkeer)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Neem statistieken tot en met deze datum op. Gebruik geen datum vóór Datum vanaf.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Type (verkeer)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alle typen toont alle geregistreerde brontypen. Een geselecteerd geregistreerd type beperkt de statistieken tot dat brontype.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domein (verkeer)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alle domeinen toont alle geregistreerde brondomeinen. Een geselecteerd domein filtert het rapport op dat domein; bezoeken worden niet geblokkeerd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rijen per pagina (verkeer)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Kies 10, 20, 50, 100 of 200 rapportrijen per pagina. Dit verandert de paginering, niet de batchgrootte voor opschonen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Datum vanaf (bestellingen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Neem statistieken vanaf deze datum op. Filteren verandert de bewaartermijn niet en verwijdert geen rijen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Datum tot (bestellingen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Neem statistieken tot en met deze datum op. Gebruik geen datum vóór Datum vanaf.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Type (bestellingen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alle typen toont alle geregistreerde brontypen. Een geselecteerd geregistreerd type beperkt de statistieken tot dat brontype.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domein (bestellingen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alle domeinen toont alle geregistreerde brondomeinen. Een geselecteerd domein filtert het rapport op dat domein; bezoeken worden niet geblokkeerd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rijen per pagina (bestellingen)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Kies 10, 20, 50, 100 of 200 rapportrijen per pagina. Dit verandert de paginering, niet de batchgrootte voor opschonen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Datum vanaf (logboeken)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Neem statistieken vanaf deze datum op. Filteren verandert de bewaartermijn niet en verwijdert geen rijen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Datum tot (logboeken)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Neem statistieken tot en met deze datum op. Gebruik geen datum vóór Datum vanaf.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rijen per pagina (logboeken)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Kies 10, 20, 50, 100 of 200 rapportrijen per pagina. Dit verandert de paginering, niet de batchgrootte voor opschonen.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "language": "pt",
+  "title": "Manual",
+  "settings": "Definições",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Definições",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Definições",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Ativar limpeza",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Ativado permite eliminação manual e agendada; Desativado para ambas, mantendo a configuração. Estas tabelas estatísticas são partilhadas entre lojas. Faça uma cópia de segurança antes de ativar a limpeza.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Dias de retenção dos registos de ligação",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Mantenha os registos de ligação principais durante este número de dias. As linhas de página/origem relacionadas são eliminadas primeiro; hóspedes anónimos só são removidos quando não resta ligação, carrinho ou associação a cliente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Dias de retenção de connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Elimine registos de origem antigos pela sua própria data, independentemente da retenção da ligação principal. Sete dias preservam uma semana de dados de origem em bruto. Uma retenção menor reduz permanentemente o histórico de origens.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Tamanho do lote",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Número máximo de registos de ligação principais por lote. Comece com 1000–5000; lotes menores reduzem a duração dos bloqueios, mas exigem mais execuções.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Máximo de lotes por execução",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Número máximo de lotes numa execução. A dimensão do lote multiplicada por este valor estima o limite superior de ligações principais processadas; a contagem de linhas relacionadas pode ser maior.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Duração máxima por execução (segundos)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Orçamento de tempo verificado entre operações SQL, não uma interrupção de uma consulta em execução. Uma única consulta pode ultrapassar este limite. Reduza-o se a limpeza tornar a loja lenta.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Eliminar linhas estatísticas órfãs",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Ativado remove linhas de página/origem cuja ligação principal já não existe. Desativado deixa essas linhas intactas. Não elimina encomendas de clientes.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Limpar ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Ativado esvazia a cache de blocos da pesquisa facetada com TRUNCATE. Não remove produtos, categorias ou o índice de preços; o módulo de pesquisa tem de reconstruir a cache. Ative apenas para um problema de cache conhecido.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agregar estatísticas de fontes de tráfego antes da eliminação",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Ativado guarda totais diários de visitas, visualizações de páginas e encomendas atribuíveis durante a limpeza de ligações expiradas. Desativado elimina dados segundo as regras sem criar totais novos. Os relatórios existentes ficam disponíveis até expirar o prazo.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Dias de retenção das estatísticas agregadas",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Introduza de 30 a 36500 dias de conservação dos resumos diários. A predefinição é 730. Os prazos das ligações e origens originais do PrestaShop não são alterados.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operações",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Executar limpeza agora",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Execute uma eliminação real com as definições guardadas de retenção, lotes e duração. É irreversível sem uma cópia de segurança, não é uma pré-visualização. Confirme que a limpeza está ativa e a retenção correta.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Regenerar token cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Invalide o URL cron privado anterior. Substitua-o no agendador; nunca partilhe publicamente o novo URL.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar aplica o formulário atual à loja selecionada; alterar apenas um interruptor ou seleção não guarda. No GA4, o mesmo salvamento abrange Medição, Encomendas e Avançado; os formulários separados do banner são guardados de forma independente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificação de atualizações",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Consulte os metadados da versão estável mais recente no GitHub. Não transfere nem instala código. A versão instalada, a versão mais recente e a hora UTC da verificação são valores distintos; indisponível não significa atualizado. Instale apenas o ZIP de instalação da versão com o respetivo SHA256.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtros de estatísticas",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Data inicial (tráfego)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inclua estatísticas a partir desta data. Filtrar não altera a retenção nem elimina linhas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Data final (tráfego)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inclua estatísticas até esta data, inclusive. Utilize uma data não anterior a Data inicial.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tipo (tráfego)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Todos os tipos apresenta todos os tipos de origem registados. Selecionar um tipo registado limita as estatísticas a esse tipo de origem.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domínio (tráfego)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Todos os domínios apresenta todos os domínios de origem registados. Um domínio selecionado filtra o relatório por esse domínio; não bloqueia visitas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Linhas por página (tráfego)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Escolha 10, 20, 50, 100 ou 200 linhas de relatório por página. Altera a paginação, não a dimensão do lote de limpeza.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Data inicial (encomendas)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inclua estatísticas a partir desta data. Filtrar não altera a retenção nem elimina linhas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Data final (encomendas)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inclua estatísticas até esta data, inclusive. Utilize uma data não anterior a Data inicial.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tipo (encomendas)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Todos os tipos apresenta todos os tipos de origem registados. Selecionar um tipo registado limita as estatísticas a esse tipo de origem.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domínio (encomendas)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Todos os domínios apresenta todos os domínios de origem registados. Um domínio selecionado filtra o relatório por esse domínio; não bloqueia visitas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Linhas por página (encomendas)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Escolha 10, 20, 50, 100 ou 200 linhas de relatório por página. Altera a paginação, não a dimensão do lote de limpeza.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Data inicial (registos)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Inclua estatísticas a partir desta data. Filtrar não altera a retenção nem elimina linhas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Data final (registos)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Inclua estatísticas até esta data, inclusive. Utilize uma data não anterior a Data inicial.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Linhas por página (registos)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Escolha 10, 20, 50, 100 ou 200 linhas de relatório por página. Altera a paginação, não a dimensão do lote de limpeza.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Procure o mesmo separador e nome de definição que aparecem no formulário de configuração. Cada entrada explica o efeito, o que introduzir e as opções disponíveis. Altere as definições de uma loja e utilize depois o botão Guardar dessa secção.",
+      "default": "Valor predefinido",
+      "expected": "O que introduzir / escolher",
+      "choices": "Opções disponíveis",
+      "on": "Ativado",
+      "off": "Desativado",
+      "empty": "Vazio",
+      "action": "Ação; sem valor guardado",
+      "dynamic": "Depende da loja / do idioma selecionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

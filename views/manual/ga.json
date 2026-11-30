@@ -1,0 +1,320 @@
+{
+  "language": "ga",
+  "title": "Lámhleabhar",
+  "settings": "Socruithe",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Socruithe",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Socruithe",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Cumasaigh glanadh",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Ceadaíonn Ar siúl scriosadh láimhe agus sceidealaithe; stopann As an dá cheann agus coinníonn sé an chumraíocht. Roinntear na táblaí staitisticí seo idir siopaí. Déan cúltaca sula gcumasaíonn tú glanadh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Laethanta coinneála do thaifid nasc",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Coinnigh taifid na máthairnaisc ar feadh an líon laethanta seo. Scriostar rónna gaolmhara leathanaigh/foinse ar dtús; ní bhaintear aíonna gan ainm ach amháin nuair nach bhfuil nasc, cart ná nasc custaiméara fágtha.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Laethanta coinneála do connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Scrios seantaifid foinse de réir a ndáta féin, neamhspleách ar choinneáil na máthairnaisc. Coinníonn seacht lá seachtain amháin de shonraí amh foinsí. Laghdaíonn coinneáil níos giorra stair na bhfoinsí go buan.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Méid an bhaisc",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Uaslíon thaifid phríomhnaisc in aghaidh an bhaisc. Tosaigh le 1000–5000; laghdaíonn baisceanna níos lú fad na nglas ach teastaíonn níos mó rití.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Uaslíon baisceanna in aghaidh an rite",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Uaslíon baisceanna in aon rith amháin. Tugann méid an bhaisc iolraithe faoin luach seo meastachán ar uaslíon na máthairnaisc a phróiseáiltear; féadfaidh líon na rónna gaolmhara a bheith níos airde.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Uas-am rite in aghaidh an fheidhmithe (soicindí)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Buiséad ama a sheiceáiltear idir oibríochtaí SQL, ní cur isteach ar fhiosrúchán atá á rith. Féadfaidh fiosrúchán amháin dul thar an teorainn. Ísligh é má mhoillíonn glanadh an siopa.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Scrios rónna dílleachtacha staitisticí",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Baineann Ar siúl rónna leathanaigh/foinse nach bhfuil a máthairnasc ann a thuilleadh. Fágann As na rónna sin gan athrú. Ní scriosadh orduithe custaiméirí é seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Glan ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Fholmhaíonn Ar siúl taisce bloc an chuardaigh ilghnéithigh le TRUNCATE. Ní bhaineann sé táirgí, catagóirí ná an t-innéacs praghsanna; caithfidh an modúl cuardaigh a thaisce a atógáil. Cumasaigh é do fhadhb taisce aitheanta amháin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Comhiomlánaigh staitisticí tráchta roimh scriosadh",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Sábhálann Air iomláin laethúla do chuairteanna, amhairc leathanaigh agus orduithe inchurtha i leith agus seancheangail á nglanadh. Scriosann As de réir na rialacha gan iomláin nua. Coinnítear na tuarascálacha reatha go deireadh a dtréimhse coinneála.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Laethanta coinneála na staitisticí comhiomlánaithe",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Cuir isteach 30 go 36500 lá chun achoimrí laethúla a choinneáil. Is é 730 an réamhshocrú. Ní athraíonn tréimhse choinneála na gceangal agus na bhfoinsí bunaidh in PrestaShop.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Rith glanadh anois",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Rith scriosadh iarbhír leis na socruithe sábháilte coinneála, baisceanna agus ama rite. Ní féidir é seo a aisiompú gan cúltaca; ní réamhamharc é. Deimhnigh go bhfuil glanadh cumasaithe agus an choinneáil ceart.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Athghin comhartha cron",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Déan an URL cron príobháideach roimhe seo neamhbhailí. Athsholáthraigh é i do sceidealóir; ná roinn an URL nua go poiblí riamh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Cuireann Sábháil an fhoirm reatha i bhfeidhm ar an siopa roghnaithe; ní shábhálann athrú lasca nó roghnóra amháin aon rud. In GA4 sábháiltear Tomhas, Orduithe agus Ardroghanna le chéile; sábháiltear foirmeacha ar leith na meirge go neamhspleách.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil le haghaidh nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Scagairí staitisticí",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Dáta ó (trácht)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Cuir staitisticí ón dáta seo san áireamh. Ní athraíonn scagadh coinneáil ná ní scriosann sé rónna.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Dáta go (trácht)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Cuir staitisticí go dtí an dáta seo san áireamh. Úsáid dáta nach bhfuil níos luaithe ná Dáta ó.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Cineál (trácht)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Taispeánann Gach cineál gach cineál foinse taifeadta. Cuireann cineál taifeadta roghnaithe teorainn leis na staitisticí don chineál foinse sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Fearann (trácht)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Taispeánann Gach fearann gach fearann foinse taifeadta. Scagann fearann roghnaithe an tuairisc don fhearann sin; ní bhlocálann sé cuairteanna.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rónna in aghaidh an leathanaigh (trácht)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Roghnaigh 10, 20, 50, 100 nó 200 ró tuairisce in aghaidh an leathanaigh. Athraíonn sé seo leathanú, ní méid bhaisc an ghlanta.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Dáta ó (orduithe)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Cuir staitisticí ón dáta seo san áireamh. Ní athraíonn scagadh coinneáil ná ní scriosann sé rónna.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Dáta go (orduithe)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Cuir staitisticí go dtí an dáta seo san áireamh. Úsáid dáta nach bhfuil níos luaithe ná Dáta ó.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Cineál (orduithe)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Taispeánann Gach cineál gach cineál foinse taifeadta. Cuireann cineál taifeadta roghnaithe teorainn leis na staitisticí don chineál foinse sin.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Fearann (orduithe)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Taispeánann Gach fearann gach fearann foinse taifeadta. Scagann fearann roghnaithe an tuairisc don fhearann sin; ní bhlocálann sé cuairteanna.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rónna in aghaidh an leathanaigh (orduithe)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Roghnaigh 10, 20, 50, 100 nó 200 ró tuairisce in aghaidh an leathanaigh. Athraíonn sé seo leathanú, ní méid bhaisc an ghlanta.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Dáta ó (logaí)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Cuir staitisticí ón dáta seo san áireamh. Ní athraíonn scagadh coinneáil ná ní scriosann sé rónna.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Dáta go (logaí)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Cuir staitisticí go dtí an dáta seo san áireamh. Úsáid dáta nach bhfuil níos luaithe ná Dáta ó.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rónna in aghaidh an leathanaigh (logaí)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Roghnaigh 10, 20, 50, 100 nó 200 ró tuairisce in aghaidh an leathanaigh. Athraíonn sé seo leathanú, ní méid bhaisc an ghlanta.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

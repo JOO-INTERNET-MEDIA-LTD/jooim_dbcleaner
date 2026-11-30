@@ -5,7 +5,7 @@ Deletes old connection/source/page statistics in bounded batches and removes unr
 | | |
 | --- | --- |
 | Module | `jooim_dbcleaner` |
-| Source version | `1.00.04` |
+| Source version | `1.00.05` |
 | Target platforms | PrestaShop 8.x and 9.x; staging validation required |
 | Author | JOO INTERNET MEDIA LTD |
 
@@ -30,6 +30,14 @@ Do not install GitHub’s automatic **Source code ZIP**. The archive must contai
 ## Configuration and usage
 
 JOOIM_DBCLEANER_* uses core Configuration. Defaults: ENABLE=1, RETENTION_DAYS=30, SOURCE_RETENTION_DAYS=7, BATCH_SIZE=5000, MAX_BATCHES=10, MAX_RUNTIME=120, CLEAN_ORPHANS=1, CLEAR_LAYERED_FILTER=0, AGGREGATE_STATS=0, STATS_RETENTION_DAYS=730, STALE_LOCK_TIMEOUT=7200. Cron tokens are generated rather than predefined. The database tables are shared shop infrastructure: do not describe cleanup as isolated deletion of one shop. See source inventory for running/status/schema/update metadata and exact post-process clamps.
+
+### Statistics during cleanup
+
+In **Settings**, enable **Aggregate traffic source stats before deletion**, set **Aggregated stats retention days** (730 by default, minimum 30), and save. Manual cleanup and cron then archive expired connections as daily visits, pageviews and orders that can be linked to an existing connection. The **Statistics** tab shows those totals and its existing filters apply to both historical and new reports.
+
+Reports are created when connections reach their configured retention age. The separate source retention can delete raw source rows sooner. The cleaner preserves their domain, source type and UTM labels until the corresponding connection is archived. Statistics use the shop ID on each connection or order. Cleanup applies the settings of the current run across shared database tables. Enable aggregation in the configuration used by each manual or scheduled run that should archive statistics.
+
+The archive and its corresponding deletion are transactional on InnoDB. A failed archive leaves that batch available for retry. Reports depend on PrestaShop connection records that still exist. The module cannot reconstruct records already deleted by earlier cleanups.
 
 ## Languages
 

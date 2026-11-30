@@ -41,6 +41,12 @@ class JooimDbcleanerTools
         return isset($rows[0]['found_column']) && (int) $rows[0]['found_column'] > 0;
     }
 
+    public static function statisticsRetentionDays()
+    {
+        $days = Configuration::get('JOOIM_DBCLEANER_STATS_RETENTION_DAYS');
+        return $days === false ? 730 : max(30, min(36500, (int) $days));
+    }
+
     public static function getDatabaseSizeMb()
     {
         // Keep this off Db::getValue() as well, so the cron path has no automatic

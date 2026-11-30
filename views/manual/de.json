@@ -1,0 +1,320 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Einstellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Einstellungen",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Bereinigung aktivieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Ein erlaubt manuelles und geplantes Löschen; Aus stoppt beides und erhält die Konfiguration. Diese Statistiktabellen werden shopübergreifend genutzt. Erstellen Sie vor Aktivierung der Bereinigung eine Sicherung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Aufbewahrungstage für Verbindungsdatensätze",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Bewahren Sie übergeordnete Verbindungsdatensätze so viele Tage auf. Zugehörige Seiten-/Quellzeilen werden zuerst gelöscht; anonyme Gäste werden nur entfernt, wenn keine Verbindung, kein Warenkorb und keine Kundenverknüpfung mehr bestehen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Aufbewahrungstage für connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Löschen Sie alte Quelldatensätze anhand ihres eigenen Datums, unabhängig von der Aufbewahrung der übergeordneten Verbindung. Sieben Tage bewahren eine Woche roher Quelldaten. Eine kürzere Aufbewahrung verringert den Quellenverlauf dauerhaft.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Batchgröße",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maximale Anzahl primärer Verbindungsdatensätze pro Stapel. Beginnen Sie mit 1000–5000; kleinere Stapel verkürzen Sperrzeiten, benötigen aber mehr Durchläufe.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximale Batches pro Ausführung",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maximale Anzahl Stapel pro Ausführung. Stapelgröße mal diesem Wert schätzt die Obergrenze verarbeiteter übergeordneter Verbindungen; die Anzahl zugehöriger Zeilen kann höher sein.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maximale Laufzeit je Ausführung (Sekunden)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Zeitbudget, das zwischen SQL-Operationen geprüft wird, keine Unterbrechung laufender Abfragen. Eine einzelne Abfrage kann dieses Limit überschreiten. Verringern Sie es, wenn die Bereinigung den Shop verlangsamt.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Verwaiste Statistikzeilen löschen",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Ein entfernt Seiten-/Quellzeilen, deren übergeordnete Verbindung nicht mehr existiert. Aus lässt diese Zeilen unverändert. Kundenbestellungen werden dadurch nicht gelöscht.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "ps_layered_filter_block leeren",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Ein leert den Blockcache der Facettensuche mit TRUNCATE. Produkte, Kategorien und Preisindex werden nicht entfernt; das Suchmodul muss seinen Cache neu aufbauen. Nur bei einem bekannten Cacheproblem aktivieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Traffic-Quellen-Statistiken vor dem Löschen aggregieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Ein speichert beim Bereinigen alter Verbindungen Tagessummen für Besuche, Seitenaufrufe und zuordenbare Bestellungen. Aus löscht nach den Rohdatenregeln ohne neue Summen. Vorhandene Berichte bleiben bis zum Ende ihrer Aufbewahrungsfrist erhalten.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Aufbewahrungstage für aggregierte Statistiken",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Geben Sie 30 bis 36500 Tage für die Aufbewahrung der Tagessummen ein. Standard: 730. Die Fristen für ursprüngliche Verbindungen und Quellen in PrestaShop bleiben gleich.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Bereinigung jetzt ausführen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Führen Sie eine tatsächliche Löschung mit den gespeicherten Aufbewahrungs-, Stapel- und Laufzeiteinstellungen aus. Ohne Sicherung ist dies unumkehrbar, keine Vorschau. Bestätigen Sie, dass die Bereinigung aktiviert und die Aufbewahrungsdauer korrekt ist.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Cron-Token neu erstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Machen Sie die bisherige private Cron-URL ungültig. Ersetzen Sie sie in Ihrem Zeitplaner; geben Sie die neue URL niemals öffentlich weiter.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern übernimmt das aktuelle Formular für den ausgewählten Shop; allein das Ändern eines Schalters oder einer Auswahl speichert nichts. In GA4 werden Messung, Bestellungen und Erweitert gemeinsam gespeichert; die getrennten Bannerformulare werden unabhängig gespeichert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualisierungsprüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikfilter",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Datum von (Besuche)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Statistiken ab diesem Datum einbeziehen. Filtern ändert weder die Aufbewahrung noch löscht es Zeilen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Datum bis (Besuche)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Statistiken bis einschließlich diesem Datum einbeziehen. Verwenden Sie kein Datum vor Datum von.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Typ (Besuche)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alle Typen zeigt alle aufgezeichneten Quellentypen. Ein ausgewählter aufgezeichneter Typ begrenzt die Statistik auf diesen Quellentyp.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domain (Besuche)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alle Domains zeigt alle aufgezeichneten Quelldomains. Eine ausgewählte Domain filtert den Bericht auf diese Domain; Besuche werden nicht blockiert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Zeilen je Seite (Besuche)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wählen Sie 10, 20, 50, 100 oder 200 Berichtszeilen je Seite. Dies ändert die Seiteneinteilung, nicht die Stapelgröße der Bereinigung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Datum von (Bestellungen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Statistiken ab diesem Datum einbeziehen. Filtern ändert weder die Aufbewahrung noch löscht es Zeilen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Datum bis (Bestellungen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Statistiken bis einschließlich diesem Datum einbeziehen. Verwenden Sie kein Datum vor Datum von.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Typ (Bestellungen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Alle Typen zeigt alle aufgezeichneten Quellentypen. Ein ausgewählter aufgezeichneter Typ begrenzt die Statistik auf diesen Quellentyp.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domain (Bestellungen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Alle Domains zeigt alle aufgezeichneten Quelldomains. Eine ausgewählte Domain filtert den Bericht auf diese Domain; Besuche werden nicht blockiert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Zeilen je Seite (Bestellungen)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wählen Sie 10, 20, 50, 100 oder 200 Berichtszeilen je Seite. Dies ändert die Seiteneinteilung, nicht die Stapelgröße der Bereinigung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Datum von (Protokolle)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Statistiken ab diesem Datum einbeziehen. Filtern ändert weder die Aufbewahrung noch löscht es Zeilen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Datum bis (Protokolle)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Statistiken bis einschließlich diesem Datum einbeziehen. Verwenden Sie kein Datum vor Datum von.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Zeilen je Seite (Protokolle)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wählen Sie 10, 20, 50, 100 oder 200 Berichtszeilen je Seite. Dies ändert die Seiteneinteilung, nicht die Stapelgröße der Bereinigung.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.00.05 - unreleased
+
+- Restore optional daily traffic and order source summaries during manual and scheduled cleanup.
+- Restore aggregation and report retention settings with multilingual guidance.
+- Preserve source information when the separate raw source retention expires first.
+- Archive each batch transactionally to preserve counts and avoid duplicate summaries on retry.
+
 ## 1.00.04 - unreleased
 
 - Restore the Statistics tab alongside Settings and Important information.

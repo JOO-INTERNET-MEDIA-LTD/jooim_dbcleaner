@@ -1,0 +1,320 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Iestatījumi",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Iestatījumi",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Iespējot tīrīšanu",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Ieslēgts atļauj manuālu un plānotu dzēšanu; Izslēgts aptur abas, saglabājot konfigurāciju. Šīs statistikas tabulas tiek koplietotas starp veikaliem. Pirms tīrīšanas ieslēgšanas izveidojiet rezerves kopiju.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Savienojumu ierakstu glabāšanas dienas",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Saglabājiet vecākierakstu savienojumus šādu dienu skaitu. Saistītās lapu/avotu rindas tiek dzēstas pirmās; anonīmus viesus noņem tikai tad, kad nepaliek savienojums, grozs vai klienta saite.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "connections_source glabāšanas dienas",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Dzēsiet vecus avotu ierakstus pēc to pašu datuma neatkarīgi no vecāksavienojuma glabāšanas. Septiņas dienas saglabā vienu nedēļu neapstrādātu avotu datu. Īsāka glabāšana neatgriezeniski samazina avotu vēsturi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Paki suurus",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maksimālais galveno savienojumu ierakstu skaits paketē. Sāciet ar 1000–5000; mazākas paketes samazina bloķēšanas laiku, bet prasa vairāk izpilžu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maksimaalne pakkide arv käivituse kohta",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maksimālais pakešu skaits vienā izpildē. Paketes izmērs, reizināts ar šo vērtību, novērtē apstrādāto vecāksavienojumu augšējo skaitu; saistīto rindu skaits var būt lielāks.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maksimālais izpildlaiks vienā izpildē (sekundes)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Laika budžets tiek pārbaudīts starp SQL darbībām, nevis pārtrauc izpildāmu vaicājumu. Viens vaicājums var pārsniegt robežu. Samaziniet, ja tīrīšana palēnina veikalu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Dzēst statistikas rindas bez vecākieraksta",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Ieslēgts noņem lapu/avotu rindas, kuru vecāksavienojums vairs nepastāv. Izslēgts tās neaiztiek. Tā nav klientu pasūtījumu dzēšana.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Tühjenda ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Ieslēgts iztukšo fasetētās meklēšanas bloku kešatmiņu ar TRUNCATE. Produkti, kategorijas un cenu indekss netiek noņemti; meklēšanas modulim jāatjauno kešatmiņa. Ieslēdziet tikai zināmai kešatmiņas problēmai.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Koonda liiklusallikate statistika enne kustutamist",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Ieslēgts saglabā apmeklējumu, lapu skatījumu un attiecināmo pasūtījumu dienas kopsummas veco savienojumu tīrīšanas laikā. Izslēgts dzēš pēc noteikumiem bez jauniem kopsavilkumiem. Esošie pārskati glabājas līdz termiņa beigām.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Koondstatistika säilitamise päevad",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Norādiet 30 līdz 36500 dienas dienas kopsavilkumu glabāšanai. Noklusējums ir 730. PrestaShop sākotnējo savienojumu un avotu glabāšanas termiņš nemainās.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Käivita puhastus nüüd",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Veiciet reālu dzēšanu ar saglabātajiem glabāšanas, pakešu un izpildlaika iestatījumiem. Bez rezerves kopijas tas ir neatgriezeniski, nevis priekšskatījums. Apstipriniet, ka tīrīšana ir ieslēgta un glabāšanas termiņš pareizs.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Atjaunot cron pilnvaru",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Padariet iepriekšējo privāto cron URL nederīgu. Aizstājiet to plānotājā; nekad publiski neizpaudiet jauno URL.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Saglabāt piemēro pašreizējo veidlapu atlasītajam veikalam; tikai slēdža vai izvēles maiņa nesaglabā. GA4 saglabāšana kopā aptver Mērījumus, Pasūtījumus un Papildu; reklāmkaroga atsevišķās veidlapas tiek saglabātas neatkarīgi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikas filtri",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Sākuma datums (datplūsma)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Iekļaujiet statistiku no šī datuma. Filtrēšana nemaina glabāšanu un nedzēš rindas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Beigu datums (datplūsma)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Iekļaujiet statistiku līdz šim datumam ieskaitot. Izmantojiet datumu, kas nav agrāks par Sākuma datumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Tips (datplūsma)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Visi tipi rāda visus reģistrētos avotu tipus. Atlasīts reģistrēts tips ierobežo statistiku līdz šim avota tipam.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domēns (datplūsma)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Visi domēni rāda visus reģistrētos avotu domēnus. Atlasīts domēns filtrē pārskatu uz šo domēnu; apmeklējumi netiek bloķēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Rindas lapā (datplūsma)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izvēlieties 10, 20, 50, 100 vai 200 pārskata rindas lapā. Tas maina lapošanu, nevis tīrīšanas paketes izmēru.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Sākuma datums (pasūtījumi)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Iekļaujiet statistiku no šī datuma. Filtrēšana nemaina glabāšanu un nedzēš rindas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Beigu datums (pasūtījumi)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Iekļaujiet statistiku līdz šim datumam ieskaitot. Izmantojiet datumu, kas nav agrāks par Sākuma datumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Tips (pasūtījumi)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Visi tipi rāda visus reģistrētos avotu tipus. Atlasīts reģistrēts tips ierobežo statistiku līdz šim avota tipam.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domēns (pasūtījumi)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Visi domēni rāda visus reģistrētos avotu domēnus. Atlasīts domēns filtrē pārskatu uz šo domēnu; apmeklējumi netiek bloķēti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Rindas lapā (pasūtījumi)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izvēlieties 10, 20, 50, 100 vai 200 pārskata rindas lapā. Tas maina lapošanu, nevis tīrīšanas paketes izmēru.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Sākuma datums (žurnāli)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Iekļaujiet statistiku no šī datuma. Filtrēšana nemaina glabāšanu un nedzēš rindas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Beigu datums (žurnāli)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Iekļaujiet statistiku līdz šim datumam ieskaitot. Izmantojiet datumu, kas nav agrāks par Sākuma datumu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Rindas lapā (žurnāli)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Izvēlieties 10, 20, 50, 100 vai 200 pārskata rindas lapā. Tas maina lapošanu, nevis tīrīšanas paketes izmēru.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

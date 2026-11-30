@@ -1,0 +1,320 @@
+{
+  "language": "sk",
+  "title": "Manuál",
+  "settings": "Nastavenia",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavenia",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavenia",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Povoliť čistenie",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Zapnuté povolí ručné aj plánované mazanie, vypnuté zastaví obe pri zachovaní nastavení. Tabuľky štatistík sú spoločné pre obchody. Pred zapnutím vytvorte zálohu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Počet dní uchovania záznamov pripojení",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Počet dní uchovávania hlavných záznamov pripojení. Najprv sa vymažú súvisiace stránky a zdroje; anonymní hostia len vtedy, ak nemajú pripojenie, košík ani väzbu na zákazníka.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Počet dní uchovania connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Staré zdrojové záznamy sa mažú podľa vlastného dátumu nezávisle od uchovávania pripojení. Sedem dní ponechá týždeň surových údajov. Kratšie uchovávanie trvalo znižuje históriu zdrojov.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Veľkosť dávky",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Najvyšší počet hlavných pripojení v dávke. Začnite hodnotou 1000–5000; menšie dávky skracujú blokovanie, ale potrebujú viac spustení.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximálny počet dávok na jedno spustenie",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Najvyšší počet dávok pri jednom spustení. Súčin veľkosti dávky a tejto hodnoty odhaduje horný počet spracovaných hlavných pripojení; súvisiacich riadkov môže byť viac.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maximálny čas jedného spustenia (sekundy)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Časový limit kontrolovaný medzi SQL operáciami, nie prerušenie bežiaceho dotazu. Jeden dotaz môže limit prekročiť. Znížte ho, ak čistenie spomaľuje obchod.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Odstraňovať osirelé štatistické riadky",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Zapnuté odstráni stránky a zdroje bez existujúceho hlavného pripojenia. Vypnuté ich ponechá. Nejde o mazanie objednávok zákazníkov.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "Vyčistiť ps_layered_filter_block",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Zapnuté vyprázdni vyrovnávaciu pamäť blokov fazetového vyhľadávania pomocou TRUNCATE. Nevymaže produkty, kategórie ani cenový index; vyhľadávací modul musí svoju cache znovu vytvoriť. Zapnite iba pri známom probléme cache.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Agregovať štatistiky zdrojov návštevnosti pred odstránením",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Zapnuté uloží denné súhrny návštev, zobrazení stránok a priraditeľných objednávok pri čistení starých pripojení. Vypnuté maže podľa pravidiel pre pôvodné údaje bez nových súhrnov. Existujúce prehľady sa uchovajú do uplynutia ich lehoty.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Počet dní uchovania agregovaných štatistík",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Zadajte 30 až 36500 dní uchovávania denných súhrnov. Predvolená hodnota je 730. Lehota pre pôvodné pripojenia a zdroje PrestaShopu sa nemení.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operácie",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Spustiť čistenie teraz",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Spustí skutočné mazanie podľa uloženého uchovávania, dávok a času. Bez zálohy je nezvratné; nejde o náhľad. Overte zapnutie čistenia a správne uchovávanie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Obnoviť bezpečnostný token cronu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Zneplatní predchádzajúcu súkromnú URL cronu. Nahraďte ju v plánovači a novú URL nezverejňujte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Uložiť",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložiť potvrdí aktuálny formulár pre vybraný obchod; samotné prepnutie alebo výber nič neukladá. V GA4 sa spolu ukladajú Meranie, Objednávky a Pokročilé; samostatné formuláre bannera sa ukladajú oddelene.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizácií",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Skontroluje údaje najnovšieho stabilného vydania na GitHube. Kód nesťahuje ani neinštaluje. Nainštalovaná verzia, najnovšia verzia a čas kontroly UTC sú odlišné údaje; nedostupné neznamená aktuálne. Inštalujte iba inštalačný ZIP vydania s jeho SHA256.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Filtre štatistík",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Dátum od (návštevnosť)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Zahrnie štatistiky od tohto dátumu. Filtrovanie nemení uchovávanie ani nemaže záznamy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Dátum do (návštevnosť)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Zahrnie štatistiky do tohto dátumu. Zadajte dátum rovný alebo neskorší ako Dátum od.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Typ (návštevnosť)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Všetky typy zobrazia všetky zaznamenané typy zdrojov. Výber zaznamenaného typu obmedzí štatistiky na tento typ.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Doména (návštevnosť)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Všetky domény zobrazia všetky zaznamenané domény zdrojov. Vybraná doména obmedzí report; návštevy neblokuje.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Riadkov na stránku (návštevnosť)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Vyberte 10, 20, 50, 100 alebo 200 riadkov reportu na stránku. Mení stránkovanie, nie veľkosť čistiacej dávky.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Dátum od (objednávky)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Zahrnie štatistiky od tohto dátumu. Filtrovanie nemení uchovávanie ani nemaže záznamy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Dátum do (objednávky)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Zahrnie štatistiky do tohto dátumu. Zadajte dátum rovný alebo neskorší ako Dátum od.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Typ (objednávky)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "Všetky typy zobrazia všetky zaznamenané typy zdrojov. Výber zaznamenaného typu obmedzí štatistiky na tento typ.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Doména (objednávky)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "Všetky domény zobrazia všetky zaznamenané domény zdrojov. Vybraná doména obmedzí report; návštevy neblokuje.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Riadkov na stránku (objednávky)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Vyberte 10, 20, 50, 100 alebo 200 riadkov reportu na stránku. Mení stránkovanie, nie veľkosť čistiacej dávky.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Dátum od (záznamy)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Zahrnie štatistiky od tohto dátumu. Filtrovanie nemení uchovávanie ani nemaže záznamy.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Dátum do (záznamy)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Zahrnie štatistiky do tohto dátumu. Zadajte dátum rovný alebo neskorší ako Dátum od.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Riadkov na stránku (záznamy)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Vyberte 10, 20, 50, 100 alebo 200 riadkov reportu na stránku. Mení stránkovanie, nie veľkosť čistiacej dávky.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Nájdite rovnaký tab a názov voľby ako vo formulári nastavení. Pri každej voľbe je vysvetlený účinok, čo zadať a význam dostupných možností. Vyberte konkrétny obchod a zmeny potvrďte tlačidlom Uložiť v danej časti.",
+      "default": "Predvolené nastavenie",
+      "expected": "Čo zadať alebo zvoliť",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "empty": "Prázdne",
+      "action": "Akcia; neukladá vlastnú hodnotu",
+      "dynamic": "Podľa obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

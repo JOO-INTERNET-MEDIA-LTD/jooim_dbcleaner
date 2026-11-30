@@ -1,0 +1,320 @@
+{
+  "language": "lb",
+  "title": "Handbuch",
+  "settings": "Astellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Astellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Astellungen",
+        "fields": [
+          {
+            "name": "JOOIM_DBCLEANER_ENABLE",
+            "label": "Botz aktivéieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_ENABLE",
+            "text": "Un erlaabt manuell a geplangte Läschungen; Aus stoppt béid, behält awer d'Konfiguratioun. Dës Statistikstabelle gi vun de Butteker gedeelt. Maacht eng Sécherung virum Aktivéiere vun der Botzung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_RETENTION_DAYS",
+            "label": "Späicherdeeg fir Verbindungsrecords",
+            "type": "number",
+            "default": 30,
+            "meaning": "field:JOOIM_DBCLEANER_RETENTION_DAYS",
+            "text": "Behaalt Eltereverbindungsrecords esou vill Deeg. Verbonne Säiten-/Quellereie ginn als éischt geläscht; anonym Gäscht ginn nëmme geläscht, wa keng Verbindung, kee Wuerekuerf a keng Clientsverknëppung méi do ass.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "label": "Späicherdeeg fir connections_source",
+            "type": "number",
+            "default": 7,
+            "meaning": "field:JOOIM_DBCLEANER_SOURCE_RETENTION_DAYS",
+            "text": "Läscht al Quellerecords no hirem eegenen Datum, onofhängeg vun der Eltereverbindung. Siwen Deeg behält eng Woch réi Quelledaten. Méi kuerz Späicherung reduzéiert d'Quellgeschicht permanent.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_BATCH_SIZE",
+            "label": "Batchgréisst",
+            "type": "number",
+            "default": 5000,
+            "meaning": "field:JOOIM_DBCLEANER_BATCH_SIZE",
+            "text": "Maximal Haaptverbindungsrecords pro Batch. Start mat 1000–5000; méi kleng Batchë reduzéieren d'Spärdauer, brauchen awer méi Duerchleef.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_BATCHES",
+            "label": "Maximum Batches pro Laf",
+            "type": "number",
+            "default": 10,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_BATCHES",
+            "text": "Maximal Batchen an enger Ausféierung. Batchgréisst mol dëse Wäert schätzt déi iewescht Zuel vu veraarbechten Eltereverbindungen; verbonne Reie kënne méi héich Zuelen hunn.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_MAX_RUNTIME",
+            "label": "Maximal Lafzäit pro Ausféierung (Sekonnen)",
+            "type": "number",
+            "default": 120,
+            "meaning": "field:JOOIM_DBCLEANER_MAX_RUNTIME",
+            "text": "Zäitbudget, deen tëscht SQL-Operatioune gepréift gëtt, keen Ënnerbrieche vun enger lafender Ufro. Eng eenzeg Ufro kann d'Grenz iwwerschreiden. Senkt se, wann d'Botzung de Buttek verlangsamt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "label": "Verwaist Statistikreie läschen",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAN_ORPHANS",
+            "text": "Un läscht Säiten-/Quellereien, deenen hir Eltereverbindung net méi existéiert. Aus léisst dës Reien onverännert. Dëst ass keng Läschung vu Clientsbestellungen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "label": "ps_layered_filter_block botzen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_CLEAR_LAYERED_FILTER",
+            "text": "Un eidel de Cache vum facettéierte Sichblock mat TRUNCATE. Et läscht keng Produkter, Kategorien oder Präisindex; de Sichmodul muss säi Cache nei opbauen. Aktivéiert nëmme bei engem bekannte Cacheproblem.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "label": "Traffic-Quellstatistike virum Läschen aggregéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:JOOIM_DBCLEANER_AGGREGATE_STATS",
+            "text": "Aktiv späichert deeglech Zomme vu Visitten, Säitenopriff an zouuerdenbare Bestellunge beim Botze vun ale Verbindungen. Inaktiv läscht no de Reegelen ouni nei Zommen. Bestoend Rapporte bleiwen bis zum Enn vun der Späicherfrist.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "label": "Erhale Deeg fir aggregéiert Statistiken",
+            "type": "number",
+            "default": 730,
+            "meaning": "field:JOOIM_DBCLEANER_STATS_RETENTION_DAYS",
+            "text": "Gitt 30 bis 36500 Deeg fir deeglech Zesummefaassungen un. De Standard ass 730. D’Späicherfrist fir ursprénglech Verbindungen a Quellen am PrestaShop ännert net.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "submitJooimDbcleanerRunNow",
+            "label": "Botz elo ausféieren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRunNow",
+            "text": "Féiert eng tatsächlech Läschung mat de gespäicherte Späicher-, Batch- a Lafzäitastellungen aus. Ouni Sécherung ass dat irreversibel, keng Virschau. Bestätegt, datt d'Botzung aktivéiert an d'Späicherzäit korrekt ass.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "submitJooimDbcleanerRegenerateToken",
+            "label": "Cron-Token nei erstellen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:submitJooimDbcleanerRegenerateToken",
+            "text": "Maacht déi viregt privat cron-URL ongëlteg. Ersetzt se am Zäitplanger; deelt déi nei URL ni ëffentlech.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren applizéiert den aktuelle Formular op de gewielte Buttek; nëmmen e Schalter oder eng Lëscht z'änneren späichert net. Am GA4 ginn Miessung, Bestellungen an Erweidert zesumme gespäichert; déi separat Formulare vum Banner ginn onofhängeg gespäichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontroll vun Aktualiséierungen",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "statistics",
+        "title": "Statistikfilteren",
+        "fields": [
+          {
+            "name": "traffic_from",
+            "label": "Datum vun (Verkéier)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Bezitt Statistike vun dësem Datum un an. Filteren ännert d'Späicherzäit net a läscht keng Reien.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "traffic_to",
+            "label": "Datum bis (Verkéier)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Bezitt Statistike bis zu dësem Datum inklusiv an. Benotzt keen Datum virum Datum vun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "traffic_source_type",
+            "label": "Typ (Verkéier)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "All Typpe weist all registréiert Quelltypen. E gewielte registréierten Typ limitéiert d'Statistik op dee Quelltyp.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "traffic_source_domain",
+            "label": "Domän (Verkéier)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "All Domänen weist all registréiert Quelldomänen. Eng gewielten Domän filtert de Rapport op déi Domän; et blockéiert keng Visiten.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "traffic_per_page",
+            "label": "Reie pro Säit (Verkéier)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wielt 10, 20, 50, 100 oder 200 Rapportreie pro Säit. Dat ännert d'Paginéierung, net d'Batchgréisst vun der Botzung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "orders_from",
+            "label": "Datum vun (Bestellungen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Bezitt Statistike vun dësem Datum un an. Filteren ännert d'Späicherzäit net a läscht keng Reien.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "orders_to",
+            "label": "Datum bis (Bestellungen)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Bezitt Statistike bis zu dësem Datum inklusiv an. Benotzt keen Datum virum Datum vun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "orders_source_type",
+            "label": "Typ (Bestellungen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_type",
+            "text": "All Typpe weist all registréiert Quelltypen. E gewielte registréierten Typ limitéiert d'Statistik op dee Quelltyp.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "orders_source_domain",
+            "label": "Domän (Bestellungen)",
+            "type": "select",
+            "default": "",
+            "meaning": "filter:source_domain",
+            "text": "All Domänen weist all registréiert Quelldomänen. Eng gewielten Domän filtert de Rapport op déi Domän; et blockéiert keng Visiten.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "orders_per_page",
+            "label": "Reie pro Säit (Bestellungen)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wielt 10, 20, 50, 100 oder 200 Rapportreie pro Säit. Dat ännert d'Paginéierung, net d'Batchgréisst vun der Botzung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "logs_from",
+            "label": "Datum vun (Logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:from",
+            "text": "Bezitt Statistike vun dësem Datum un an. Filteren ännert d'Späicherzäit net a läscht keng Reien.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "logs_to",
+            "label": "Datum bis (Logs)",
+            "type": "date",
+            "default": "",
+            "meaning": "filter:to",
+            "text": "Bezitt Statistike bis zu dësem Datum inklusiv an. Benotzt keen Datum virum Datum vun.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "logs_per_page",
+            "label": "Reie pro Säit (Logs)",
+            "type": "select",
+            "default": 20,
+            "meaning": "filter:per_page",
+            "text": "Wielt 10, 20, 50, 100 oder 200 Rapportreie pro Säit. Dat ännert d'Paginéierung, net d'Batchgréisst vun der Botzung.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

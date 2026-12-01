@@ -5,7 +5,7 @@ Deletes old connection/source/page statistics in bounded batches and removes unr
 | | |
 | --- | --- |
 | Module | `jooim_dbcleaner` |
-| Source version | `1.00.05` |
+| Source version | `1.00.06` |
 | Target platforms | PrestaShop 8.x and 9.x; staging validation required |
 | Author | JOO INTERNET MEDIA LTD |
 
@@ -48,6 +48,8 @@ English source uses the module’s existing PrestaShop translation mechanism. Bu
 Destructive database housekeeping requires a verified backup and realistic database staging. Opening configuration can synchronize schema; this existing behavior is recorded, not redesigned. Shared raw tables need explicit merchant understanding in multishop.
 
 Check the selected shop, configured credentials/options, assigned hooks, PHP extensions and PrestaShop cache first. Redact access URLs, secrets and customer data before sharing diagnostic output.
+
+A failed cleanup reports the failing stage and, when available, the numeric MySQL error in the cron response and cleanup log. Deletion counters include completed batches. Share the stage and error number when reporting a failure.
 
 ## Updates, uninstall and recovery
 

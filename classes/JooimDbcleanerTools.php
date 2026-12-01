@@ -6,6 +6,29 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+/** Holds a safe driver number across rollback and lock-release queries. */
+class JooimDbcleanerDatabaseFailure extends RuntimeException
+{
+    public static function capture($db, $previous = null)
+    {
+        $number = $previous instanceof PDOException ? ($previous->errorInfo[1] ?? 0) : 0;
+        if (!$number) {
+            try {
+                $number = $db->getNumberError();
+            } catch (Throwable $ignored) {
+                $number = 0;
+            }
+        }
+        $number = is_int($number) || (is_string($number) && ctype_digit($number)) ? (int) $number : 0;
+        return new self('Database operation failed.', $number > 0 && $number <= 65535 ? $number : 0);
+    }
+}
+
+/** The server rejected a changed row and its transaction was rolled back. */
+final class JooimDbcleanerRolledBackConflict extends JooimDbcleanerDatabaseFailure
+{
+}
+
 class JooimDbcleanerTools
 {
     public static function tableExists($tableName)
@@ -153,6 +176,10 @@ class JooimDbcleanerTools
                 $value = trim((string) $query[$key]);
             }
         }
-        return Tools::substr($value, 0, 190);
+        // Percent decoding can produce invalid UTF-8 even if the raw URI was valid.
+        if (preg_match('//u', $value) !== 1) {
+            return '';
+        }
+        return Tools::substr(preg_replace('/[\x00-\x1f\x7f]/u', '', $value), 0, 190);
     }
 }

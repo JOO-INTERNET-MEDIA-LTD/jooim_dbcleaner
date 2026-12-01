@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.00.05 - unreleased
+## 1.00.06 - unreleased
+
+- Report the failing cleanup stage and numeric MySQL error when available, without exposing queries or raw driver messages.
+- Preserve counts from completed batches when a later batch fails.
+- Lock expired source rows before archiving and retry a source batch after a confirmed rollback for MySQL/MariaDB error 1020.
+- Skip invalid UTF-8 campaign labels while retaining their visit summaries.
+
+## 1.00.05
 
 - Restore optional daily traffic and order source summaries during manual and scheduled cleanup.
 - Restore aggregation and report retention settings with multilingual guidance.

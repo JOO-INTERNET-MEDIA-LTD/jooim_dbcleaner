@@ -45,19 +45,39 @@ final class JooimDbcleanerStatistics
     public function transactional(callable $operation)
     {
         $this->execute('START TRANSACTION');
-        $committed = false;
+        $commitStarted = false;
         try {
-            if (!$operation()) {
-                return false;
+            if ($operation()) {
+                $commitStarted = true;
+                $this->execute('COMMIT');
+                return true;
             }
-            $this->execute('COMMIT');
-            $committed = true;
-            return true;
-        } finally {
-            if (!$committed) {
+        } catch (Throwable $error) {
+            // Preserve the original driver code, even if rollback also fails.
+            try {
                 $this->execute('ROLLBACK');
+            } catch (Throwable $ignored) {
+                throw $error;
             }
+            if (!$commitStarted && $error instanceof JooimDbcleanerDatabaseFailure && $error->getCode() === 1020) {
+                throw new JooimDbcleanerRolledBackConflict($error->getMessage(), $error->getCode());
+            }
+            throw $error;
         }
+
+        $this->execute('ROLLBACK');
+        return false;
+    }
+
+    public function lockExpiredSourceIds($retentionDays, $batchSize)
+    {
+        // Lock the exact batch before the transaction makes any snapshot reads.
+        $rows = $this->select('SELECT id_connections_source FROM `'._DB_PREFIX_.'connections_source`
+            WHERE date_add < DATE_SUB(NOW(), INTERVAL '.(int) $retentionDays.' DAY)
+            ORDER BY date_add ASC, id_connections_source ASC
+            LIMIT '.(int) $batchSize.' FOR UPDATE');
+
+        return array_map('intval', array_column($rows, 'id_connections_source'));
     }
 
     public function preserveSources(array $sourceIds)
@@ -201,17 +221,26 @@ final class JooimDbcleanerStatistics
 
     private function select($sql)
     {
-        $rows = $this->db->executeS($sql, true, false);
+        try {
+            $rows = $this->db->executeS($sql, true, false);
+        } catch (Exception $error) {
+            throw JooimDbcleanerDatabaseFailure::capture($this->db, $error);
+        }
         if (!is_array($rows)) {
-            throw new RuntimeException('Unable to read statistics data.');
+            throw JooimDbcleanerDatabaseFailure::capture($this->db);
         }
         return $rows;
     }
 
     private function execute($sql)
     {
-        if (!$this->db->execute($sql)) {
-            throw new RuntimeException('Unable to save statistics or complete their transaction.');
+        try {
+            $success = $this->db->execute($sql);
+        } catch (Exception $error) {
+            throw JooimDbcleanerDatabaseFailure::capture($this->db, $error);
+        }
+        if (!$success) {
+            throw JooimDbcleanerDatabaseFailure::capture($this->db);
         }
     }
 }

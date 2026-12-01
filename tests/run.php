@@ -5,7 +5,7 @@ define('_DB_PREFIX_', 'custom_');
 define('_DB_NAME_', 'test');
 define('_MYSQL_ENGINE_', 'InnoDB');
 function pSQL($value, $html = false) { return str_replace("'", "''", $value); }
-class Module { public $version = '1.00.05'; }
+class Module { public $version = '1.00.06'; }
 class Configuration {
     public static $values = array();
     public static $failKey = '';
@@ -35,6 +35,9 @@ class Db {
     public $failSelect = false;
     public $failDelete = false;
     public $failWriteTable = '';
+    public $failWriteNumber = 1142;
+    public $failOnWrite;
+    private $lastError = 0;
     public $transactional = true;
     public $afterDelete;
     public $logs = array();
@@ -74,6 +77,7 @@ class Db {
     }
     private function translate($sql) {
         if ($sql === 'START TRANSACTION') { return 'BEGIN TRANSACTION'; }
+        $sql = preg_replace('/ FOR UPDATE$/', '', $sql);
         if (strpos($sql, ' ON DUPLICATE KEY UPDATE ') !== false) {
             $sql = str_replace(' ON DUPLICATE KEY UPDATE ', ' ON CONFLICT DO UPDATE SET ', $sql);
             $sql = preg_replace('/VALUES\((\w+)\)/', 'excluded.$1', $sql);
@@ -89,13 +93,18 @@ class Db {
     }
     public function execute($sql) {
         $this->queries[] = $sql;
-        if ($this->failDelete || ($this->failWriteTable !== '' && strpos($sql, 'INSERT INTO `custom_'.$this->failWriteTable.'`') === 0)) { return false; }
+        $this->lastError = 0;
+        if ($this->failDelete || ($this->failWriteTable !== '' && strpos($sql, 'INSERT INTO `custom_'.$this->failWriteTable.'`') === 0)
+            || ($this->failOnWrite && call_user_func($this->failOnWrite, $sql))) {
+            $this->lastError = $this->failWriteNumber;
+            return false;
+        }
         $this->affected = $this->pdo->exec($this->translate($sql));
         if ($this->afterDelete) { call_user_func($this->afterDelete, $sql); }
         return true;
     }
     public function Affected_Rows() { return $this->affected; }
-    public function getMsgError() { return 'simulated database failure'; }
+    public function getNumberError() { return $this->lastError; }
     public function insert($table, $data) { $this->logs[] = $data; return true; }
 }
 function check($value, $message) { if (!$value) { throw new RuntimeException('FAILED: '.$message); } }
@@ -108,7 +117,7 @@ class CleanerProbe extends JooimDbcleanerCleaner {
     public function start() { $this->startedAt = microtime(true); $this->maxRuntimeSeconds = 120; }
     public function expire() { $this->startedAt = microtime(true) - 200; }
     public function guests($ids, $batch) { return $this->deleteOldGuests($ids, $batch); }
-    public function pages($batch) { return $this->deleteOrphanConnectionPages($batch, 1); }
+    public function pages($batch) { $pages = $total = 0; $this->deleteOrphanConnectionPages($batch, 1, $pages, $total); return $pages; }
 }
 function fixture() {
     Db::$instance = new Db;
@@ -162,6 +171,7 @@ check($result['status'] === 'error' && $db->released === 1, 'PHP TypeError handl
 $db = fixture(); $db->failDelete = true;
 $result = (new CleanerProbe(new TestModule))->run();
 check($result['status'] === 'error' && $db->released === 1, 'failed DELETE handled and lock released');
+check($result['error_stage'] === 'source_retention' && $result['mysql_errno'] === 1142, 'failed raw cleanup exposes stage and driver code');
 foreach (array(null, 0) as $lock) {
     $db = fixture(); $db->lock = $lock;
     $result = (new CleanerProbe(new TestModule))->run();
@@ -190,7 +200,7 @@ check(!$m->ensureDatabaseSchema() && !Configuration::get('JOOIM_DBCLEANER_SCHEMA
 $m->ok = true; Configuration::$failKey = Jooim_dbcleaner::CONFIG_CLEAN_ORPHANS;
 check(!$m->ensureDatabaseSchema() && !Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION'), 'failed defaults never marked upgraded');
 Configuration::$failKey = '';
-check($m->ensureDatabaseSchema() && Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION') === '1.00.05', 'successful upgrade version recorded');
+check($m->ensureDatabaseSchema() && Configuration::get('JOOIM_DBCLEANER_SCHEMA_VERSION') === '1.00.06', 'successful upgrade version recorded');
 
 
 Configuration::$values = array(

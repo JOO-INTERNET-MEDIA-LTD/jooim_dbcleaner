@@ -88,6 +88,10 @@ foreach (array('jooim_dbcleaner_pending_source', 'jooim_dbcleaner_traffic_daily'
     $cleaner = new CleanerProbe(new TestModule);
     $result = $cleaner->run();
     check($result['status'] === 'error' && $db->released === 1, 'write failure produces an error and releases lock');
+    $expectedStage = $failureTable === 'jooim_dbcleaner_pending_source' ? 'source_archive' : 'connection_archive';
+    check($result['error_stage'] === $expectedStage && $result['mysql_errno'] === 1142, 'rollback preserves original failure stage and errno');
+    check($db->logs[0]['message'] === 'Cleanup failed at '.$expectedStage.' (MySQL error 1142).', 'log stores only safe diagnostic values');
+
     check((int) $db->pdo->query('SELECT COUNT(*) FROM custom_connections')->fetchColumn() === 1
         && (int) $db->pdo->query('SELECT COUNT(*) FROM custom_connections_page')->fetchColumn() === 1, 'failed archive preserves its parent and page rows');
     if ($failureTable === 'jooim_dbcleaner_pending_source') {
@@ -114,4 +118,95 @@ $db->afterDelete = null;
 $db->transactional = false;
 check($cleaner->run()['status'] === 'error'
     && (int) $db->pdo->query('SELECT COUNT(*) FROM custom_connections')->fetchColumn() === 1, 'nontransactional schema safely rejects archival cleanup');
-echo "Statistics tests passed for source retention, archives, multishop, retry and rollback.\n";
+$db = statisticsFixture();
+$db->pdo->exec("INSERT INTO custom_connections VALUES (1,10,datetime('now','-40 days'),1,NULL)");
+$db->pdo->exec("INSERT INTO custom_connections_source VALUES (1,1,datetime('now','-40 days'),'https://example.com/','/item?utm_campaign=%FF&utm_source=shop')");
+$result = (new CleanerProbe(new TestModule))->run();
+$row = $db->pdo->query("SELECT visits, utm_campaign, utm_source FROM custom_jooim_dbcleaner_traffic_daily")->fetch(PDO::FETCH_ASSOC);
+check($result['status'] === 'success' && (int) $row['visits'] === 1 && $row['utm_campaign'] === '' && $row['utm_source'] === 'shop',
+    'invalid UTF-8 campaign bytes are omitted without losing the visit or valid labels');
+
+$db = statisticsFixture();
+Configuration::$values[Jooim_dbcleaner::CONFIG_MAX_BATCHES] = 2;
+$seed = $db->pdo->prepare("INSERT INTO custom_connections VALUES (?,10,datetime('now','-40 days'),1,NULL)");
+for ($i = 1; $i <= 101; ++$i) {
+    $seed->execute(array($i));
+}
+$deletes = 0;
+$db->failWriteNumber = 1205;
+$db->failOnWrite = function ($sql) use (&$deletes) {
+    return strpos($sql, 'DELETE FROM `custom_connections`') === 0 && ++$deletes === 2;
+};
+$cleaner = new CleanerProbe(new TestModule);
+$result = $cleaner->run();
+check($result['status'] === 'error' && $result['error_stage'] === 'connection_delete' && $result['mysql_errno'] === 1205
+    && $result['deleted_connections'] === 100, 'later error retains completed deletion count and driver code');
+check((int) $db->pdo->query('SELECT COUNT(*) FROM custom_connections')->fetchColumn() === 1
+    && (int) $db->pdo->query('SELECT SUM(visits) FROM custom_jooim_dbcleaner_traffic_daily')->fetchColumn() === 100,
+    'failed second batch does not publish its aggregate');
+$db->failOnWrite = null;
+check($cleaner->run()['deleted_connections'] === 1
+    && (int) $db->pdo->query('SELECT SUM(visits) FROM custom_jooim_dbcleaner_traffic_daily')->fetchColumn() === 101,
+    'retry accounts for the remaining visit exactly once');
+
+foreach (array('recovered', 'persistent', 'deadline', 'rollback_failed', 'commit_failed') as $scenario) {
+    $db = statisticsFixture();
+    $db->pdo->exec("INSERT INTO custom_connections VALUES (1,10,datetime('now','-10 days'),1,NULL)");
+    $db->pdo->exec("INSERT INTO custom_connections_source VALUES (1,1,datetime('now','-10 days'),'https://example.com/','/item?utm_campaign=before')");
+    $cleaner = new CleanerProbe(new TestModule);
+    $db->failWriteNumber = 1020;
+    $deletes = 0;
+    $db->failOnWrite = function ($sql) use ($scenario, &$deletes) {
+        if ($scenario === 'rollback_failed' && $sql === 'ROLLBACK') {
+            return true;
+        }
+        if ($scenario === 'commit_failed') {
+            return $sql === 'COMMIT';
+        }
+        return strpos($sql, 'DELETE FROM `custom_connections_source`') === 0
+            && (++$deletes === 1 || $scenario === 'persistent');
+    };
+    $db->afterDelete = function ($sql) use ($db, $cleaner, $scenario) {
+        if ($sql !== 'ROLLBACK') {
+            return;
+        }
+        if ($scenario === 'deadline') {
+            $cleaner->expire();
+        }
+        if ($scenario === 'recovered') {
+            check((int) $db->pdo->query('SELECT COUNT(*) FROM custom_jooim_dbcleaner_pending_source')->fetchColumn() === 0,
+                'conflicted archive is rolled back before retry');
+            $db->pdo->exec("UPDATE custom_connections_source SET request_uri='/item?utm_campaign=after'");
+        }
+    };
+    $result = $cleaner->run('cron');
+    $expectedAttempts = array('recovered' => 2, 'persistent' => 3, 'deadline' => 1, 'rollback_failed' => 1, 'commit_failed' => 1);
+    check(count(array_keys($db->queries, 'START TRANSACTION', true)) === $expectedAttempts[$scenario]
+        && $db->released === 1, 'source retry budget and lock release for '.$scenario);
+    $lockingReads = array_filter($db->queries, function ($sql) {
+        return strpos($sql, 'SELECT id_connections_source FROM `custom_connections_source`') === 0
+            && substr($sql, -11) === ' FOR UPDATE';
+    });
+    check(count($lockingReads) === $expectedAttempts[$scenario], 'each attempt selects a fresh, locked source batch');
+    if ($scenario === 'recovered') {
+        check($result['status'] === 'success' && $result['deleted_connections_source'] === 1,
+            'transient 1020 recovers and counts the committed delete once');
+        check($db->pdo->query('SELECT utm_campaign FROM custom_jooim_dbcleaner_pending_source')->fetchColumn() === 'after',
+            'retry archives the fresh source value');
+        continue;
+    }
+    if ($scenario === 'rollback_failed') {
+        $db->pdo->exec('ROLLBACK');
+    }
+    $expectedStatus = $scenario === 'deadline' ? 'partial' : 'error';
+    check($result['status'] === $expectedStatus && $result['deleted_connections_source'] === 0
+        && (int) $db->pdo->query('SELECT COUNT(*) FROM custom_connections_source')->fetchColumn() === 1
+        && (int) $db->pdo->query('SELECT COUNT(*) FROM custom_jooim_dbcleaner_pending_source')->fetchColumn() === 0,
+        'incomplete source batch is not counted for '.$scenario);
+    if ($expectedStatus === 'error') {
+        check($result['error_stage'] === 'source_delete' && $result['mysql_errno'] === 1020,
+            'uncleared conflict retains the original diagnostic for '.$scenario);
+    }
+}
+
+echo "Statistics tests passed for retention, archives, multishop, rollback and bounded source retries.\n";

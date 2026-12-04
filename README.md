@@ -1,4 +1,6 @@
-# Database Cleaner & Optimization
+# Database Cleanup
+
+Clean old visitor statistics and unreferenced guest records in batches using a configurable retention period.
 
 Deletes old connection/source/page statistics in bounded batches and removes unreferenced anonymous guests. Optional layered-filter cache cleanup and compact aggregate statistics/reporting are included. Optimization here means housekeeping; the name does not promise SQL OPTIMIZE TABLE.
 

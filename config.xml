@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
     <name>jooim_dbcleaner</name>
-    <displayName><![CDATA[Database Cleaner & Optimization]]></displayName>
-    <version><![CDATA[1.00.06]]></version>
-    <description><![CDATA[Safely cleans old visitor statistics and unreferenced anonymous guests in bounded batches and reports database usage.]]></description>
+    <displayName><![CDATA[Database Cleanup]]></displayName>
+    <version><![CDATA[1.00.07]]></version>
+    <description><![CDATA[Clean old visitor statistics and unreferenced guest records in batches using a configurable retention period.]]></description>
     <author><![CDATA[JOO INTERNET MEDIA LTD]]></author>
     <tab><![CDATA[administration]]></tab>
     <is_configurable>1</is_configurable>

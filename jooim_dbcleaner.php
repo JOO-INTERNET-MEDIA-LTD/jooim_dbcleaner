@@ -31,7 +31,7 @@ class Jooim_dbcleaner extends Module
     {
         $this->name = 'jooim_dbcleaner';
         $this->tab = 'administration';
-        $this->version = '1.00.06';
+        $this->version = '1.00.07';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -39,8 +39,8 @@ class Jooim_dbcleaner extends Module
 
         parent::__construct();
 
-        $this->displayName = $this->l('Database Cleaner & Optimization');
-        $this->description = $this->l('Safely cleans old visitor statistics and unreferenced anonymous guests in bounded batches and reports database usage.');
+        $this->displayName = $this->l('Database Cleanup');
+        $this->description = $this->l('Clean old visitor statistics and unreferenced guest records in batches using a configurable retention period.');
         $this->confirmUninstall = $this->l('Are you sure? Cleanup logs and aggregated statistics created by this module will be removed.');
     }
 

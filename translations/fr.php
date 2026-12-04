@@ -2,7 +2,7 @@
 global $_MODULE;
 $_MODULE = array();
 
-$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_63bfc6a8c34e0800865af5afb8a479e9'] = 'Prestashop DB Cleaner';
+$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_7083a5343acee0ded9384f5b4b5c65a7'] = 'Nettoyage de la base de données';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_c493764a2f14d73975c320fa665e6c11'] = 'Nettoie en toute sécurité les anciennes statistiques de base de données PrestaShop, vide certaines tables de cache et stocke des résumés agrégés des sources de trafic.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_8b9c8f8a2fd1dd92fc90d919a69e5d4c'] = 'Êtes-vous sûr ? Les journaux de nettoyage et les statistiques agrégées créés par ce module seront supprimés.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_f38f5974cdc23279ffe6d203641a8bdf'] = 'Paramètres mis à jour.';
@@ -198,3 +198,4 @@ $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_3c17230c24239adc62643be52
 // Retain legacy source labels still used by existing forms.
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_8ef7519bf4e37f11222160d3a8429a47'] = 'Prestashop DB Cleaner';
 $_MODULE['<{jooim_dbcleaner}prestashop>footer_attribution_8ef7519bf4e37f11222160d3a8429a47'] = 'Prestashop DB Cleaner';
+$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_6bbb4ef60f3f7d3aa4e1e29e6d2a735d'] = 'Nettoyez les anciennes statistiques de visiteurs et les enregistrements d\'invités non référencés par lots en utilisant une période de conservation configurable.';

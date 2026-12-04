@@ -2,7 +2,7 @@
 global $_MODULE;
 $_MODULE = array();
 
-$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_63bfc6a8c34e0800865af5afb8a479e9'] = 'Čistenie a optimalizácia databázy';
+$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_7083a5343acee0ded9384f5b4b5c65a7'] = 'Čistenie databázy';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_c493764a2f14d73975c320fa665e6c11'] = 'Bezpečne čistí staré databázové štatistiky PrestaShopu, vyprázdňuje vybrané cache tabuľky a ukladá súhrnné prehľady zdrojov návštevnosti.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_8b9c8f8a2fd1dd92fc90d919a69e5d4c'] = 'Ste si istý? Záznamy o čistení a súhrnné štatistiky vytvorené týmto modulom budú odstránené.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_f38f5974cdc23279ffe6d203641a8bdf'] = 'Nastavenia boli uložené.';
@@ -214,7 +214,7 @@ $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_67d8a756dca671c9065ac3056
 
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_b8bde77cc207ac21a53b88a03f708b84'] = 'Odstránení návštevníci';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_06f2034f507e3c8c702617e8506091e9'] = 'Nepodarilo sa aktualizovať databázovú schému modulu.';
-$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_22dbf5b1119553f5763249116b6b9ca1'] = 'Bezpečne čistí staré návštevnostné štatistiky a anonymných návštevníkov bez väzieb v obmedzených dávkach a zobrazuje využitie databázy.';
+$_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_6bbb4ef60f3f7d3aa4e1e29e6d2a735d'] = 'Čistite staré štatistiky návštevnosti a záznamy anonymných návštevníkov bez väzieb po dávkach podľa nastavenej doby uchovávania.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_92028e0ea6641323deb78e16c2a28b8f'] = 'Odstránia sa staré spojenia a súvisiace štatistiky. Odstránia sa aj anonymní návštevníci bez ďalších spojení, košíkov alebo väzby na zákazníka. Zdroje majú nižšie samostatné uchovávanie.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_e825e64103a3aed1d72166aba952e2a7'] = 'Časový limit sa kontroluje medzi SQL operáciami. Práve bežiaci dotaz môže tento limit prekročiť.';
 $_MODULE['<{jooim_dbcleaner}prestashop>jooim_dbcleaner_98f274bc0fb5ea5fabb3e3d98e1bac9b'] = 'Nižšie sa zobrazujú historické štatistiky uložené staršími verziami modulu. Tento modul nezbiera nové štatistiky.';
